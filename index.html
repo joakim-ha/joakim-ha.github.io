@@ -1,1005 +1,563 @@
-<!doctype html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geografiprovet</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Samhällsprovet: rättigheter och välfärd</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <style>
+/* Layout: en kolumn, flikar överst (Quiz / Arbetsfrågor / Begrepp), kortbaserat frågeflöde */
 :root{
-  --bg:#f6f4ee; --card:#ffffff; --ink:#1f2a2e; --muted:#5d6b70; --line:#e2ddd2;
-  --accent:#1f6f8b; --accent-ink:#ffffff; --accent-soft:#e3f0f4;
-  --ok:#2e7d4f; --ok-soft:#e3f3e8; --bad:#b3412f; --bad-soft:#f8e4df;
-  --k1:#1f6f8b; --k2:#7a4fa3; --k6:#b0662a;
-  --grid:#d9d3c5; --eq:#c0392b; --mer:#2f6fd0; --special:#8a7d5c;
-  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#17202e; --muted:#5b6678; --line:#d9dee7;
+  --accent:#b8402f; --accent-soft:#f6e3df; --ink:#1f3a5f; --ink-soft:#e3eaf4;
+  --ok:#1f7a4d; --ok-soft:#dff1e7; --warn:#a86a00; --warn-soft:#fbefd6; --bad:#b3261e; --bad-soft:#f9dedb;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:10px;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141a1c; --card:#1d2528; --ink:#e7ecec; --muted:#9aa8ab; --line:#2f3a3d;
-    --accent:#4fb0d0; --accent-ink:#0e1517; --accent-soft:#1e3640;
-    --ok:#5cc28a; --ok-soft:#1d3527; --bad:#ef7a66; --bad-soft:#3d2420;
-    --k1:#4fb0d0; --k2:#b48be0; --k6:#e39b5c;
-    --grid:#34413f; --eq:#ef6b5a; --mer:#6ea3f0; --special:#b8a878;
-    --shadow:none;
-  }
-}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11161e; --surface:#1a212c; --fg:#e8ecf2; --muted:#9aa5b6; --line:#2c3543;
+  --accent:#e57a68; --accent-soft:#3a2420; --ink:#9cbbe6; --ink-soft:#1f2d42;
+  --ok:#5cc68f; --ok-soft:#173326; --warn:#e8b04f; --warn-soft:#3a2e14; --bad:#f08a80; --bad-soft:#3d1d1b;
+  color-scheme:dark }}
 :root[data-theme="dark"]{
-    --bg:#141a1c; --card:#1d2528; --ink:#e7ecec; --muted:#9aa8ab; --line:#2f3a3d;
-    --accent:#4fb0d0; --accent-ink:#0e1517; --accent-soft:#1e3640;
-    --ok:#5cc28a; --ok-soft:#1d3527; --bad:#ef7a66; --bad-soft:#3d2420;
-    --k1:#4fb0d0; --k2:#b48be0; --k6:#e39b5c;
-    --grid:#34413f; --eq:#ef6b5a; --mer:#6ea3f0; --special:#b8a878;
-    --shadow:none;
-}
+  --bg:#11161e; --surface:#1a212c; --fg:#e8ecf2; --muted:#9aa5b6; --line:#2c3543;
+  --accent:#e57a68; --accent-soft:#3a2420; --ink:#9cbbe6; --ink-soft:#1f2d42;
+  --ok:#5cc68f; --ok-soft:#173326; --warn:#e8b04f; --warn-soft:#3a2e14; --bad:#f08a80; --bad-soft:#3d1d1b;
+  color-scheme:dark }
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:760px;margin:0 auto;padding:16px 16px 64px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
-header h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
-header h1 small{display:block;font-size:.8rem;font-weight:500;color:var(--muted)}
-button{font:inherit;color:inherit;cursor:pointer}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;font-weight:600}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.ghost{background:transparent}
-.btn:disabled{opacity:.5;cursor:default}
-.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.9rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.mode{padding:12px;min-height:0}.mode b{font-size:.98rem}.mode span{font-size:.82rem}}
-.mode{display:block;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-height:108px}
-.mode b{display:block;font-size:1.05rem;margin-bottom:4px}
-.mode span{color:var(--muted);font-size:.9rem}
-.mode .ic{font-size:1.4rem;display:block;margin-bottom:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.stats{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 0;color:var(--muted);font-size:.9rem}
-.stats b{color:var(--ink)}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 0 16px}
-.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--muted);font-size:.9rem}
-.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
-.tag.k1{background:var(--k1)} .tag.k2{background:var(--k2)} .tag.k6{background:var(--k6)}
-:root[data-theme="dark"] .tag, :root:not([data-theme="light"]) .tag{color:#fff}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag{color:#111}}
-:root[data-theme="dark"] .tag{color:#111}
-.q{font-size:1.2rem;font-weight:650;margin:8px 0 16px;line-height:1.35}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:760px;margin:0 auto}
+header{padding-block:28px 8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+nav.tabs{display:flex;gap:6px;margin:20px 0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{font:600 15px var(--body);background:none;border:0;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+button:focus-visible,select:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.setup{display:grid;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 15px var(--body);border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--fg)}
+.btn:disabled{opacity:.45;cursor:default}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress>div{height:100%;background:var(--accent);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font-family:var(--display);font-weight:700;font-size:clamp(20px,4.4vw,24px);line-height:1.25;margin:4px 0 0;text-wrap:balance}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
-.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted)}
-.opt:hover:not(:disabled){border-color:var(--accent)}
-.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
-.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:500 16px/1.4 var(--body);background:var(--surface);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;width:100%}
+.opt .key{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .key{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{border-color:var(--bad);color:var(--bad)}
 .opt:disabled{cursor:default}
-.fb{margin-top:16px;padding:14px;border-radius:12px;border-left:4px solid var(--accent);background:var(--accent-soft)}
-.fb.ok{border-color:var(--ok);background:var(--ok-soft)}
-.fb.bad{border-color:var(--bad);background:var(--bad-soft)}
-.fb h3{margin:0 0 4px;font-size:1rem}
-.fb p{margin:0}
-.src{display:block;margin-top:6px;font-size:.82rem;color:var(--muted)}
-.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-input[type=text]:focus{outline:none;border-color:var(--accent)}
-.flip{perspective:1200px;cursor:pointer;user-select:none}
-.flip .in{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
-.flip.on .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.face.back{transform:rotateY(180deg)}
-.face .term{font-size:1.6rem;font-weight:750}
-.face .def{font-size:1.1rem}
-.face .hint{position:absolute;bottom:10px;font-size:.8rem;color:var(--muted)}
-.big{font-size:2.6rem;font-weight:800;margin:4px 0}
-.center{text-align:center}
-.list{margin:0;padding-left:20px}
-.list li{margin:6px 0}
-.rev{border-top:1px solid var(--line);padding:12px 0}
-.rev:first-child{border-top:0}
-.rev .mark{font-weight:800;margin-right:6px}
-.rev .mark.ok{color:var(--ok)} .rev .mark.bad{color:var(--bad)}
-.muted{color:var(--muted)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
-.seg button{border:0;background:var(--card);padding:8px 12px;font-weight:600;font-size:.9rem}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-svg.map{width:100%;background:var(--bg);height:auto;display:block;background:var(--bg);border-radius:12px;border:1px solid var(--line);touch-action:manipulation}
-svg.map text{font:600 10px system-ui,sans-serif;fill:var(--muted)}
-svg.map .gl{stroke:var(--grid);stroke-width:.4}
-svg.map .g2{stroke-width:.9}
-svg.map .eq{stroke:var(--eq);stroke-width:1.6}
-svg.map .mer{stroke:var(--mer);stroke-width:1.6}
-svg.map .sp{stroke:var(--special);stroke-width:.9;stroke-dasharray:4 3}
-svg.map .lbl{font-size:8px;fill:var(--special)}
-svg.map .hk{fill:var(--muted);font-size:7px;letter-spacing:.04em}
-svg.map .dot{fill:var(--ink)}
-svg.map .hit{fill:transparent;cursor:crosshair}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin:8px 0 0}
-.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}
-.sum h2{margin:0 0 2px;font-size:1.15rem}
-.sum{margin-bottom:14px}
-.sum .src{margin:0 0 8px}
-footer{margin-top:28px;color:var(--muted);font-size:.8rem;text-align:center}
-@media (max-width:480px){.q{font-size:1.08rem}.wrap{padding:12px 16px 48px}.face .term{font-size:1.35rem}}
+.explain{border-left:3px solid var(--ink);background:var(--ink-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.explain .src{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.score{font-family:var(--display);font-weight:800;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.grade{font-weight:600}
+.missed{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.missed li{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.missed b{display:block}
+.small{font-size:13px;color:var(--muted)}
+/* Arbetsfrågor */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.R{background:var(--ok-soft);color:var(--ok)}
+.pill.O{background:var(--warn-soft);color:var(--warn)}
+.pill.F{background:var(--bad-soft);color:var(--bad)}
+.aq{display:grid;gap:10px}
+.aq details{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.aq details.st-F{border-left:4px solid var(--bad)}
+.aq details.st-O{border-left:4px solid var(--warn)}
+.aq summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;list-style:none}
+.aq summary::-webkit-details-marker{display:none}
+.aq summary .n{flex:none;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:26px}
+.aq summary .t{flex:1;min-width:0;font-weight:500}
+.aq .body{padding:0 14px 14px 50px;display:grid;gap:8px;font-size:15px}
+.aq .elev{color:var(--muted)}
+.aq .elev i{font-style:normal;color:var(--fg)}
+.aq .note{background:var(--warn-soft);border-radius:6px;padding:8px 10px}
+.aq details.st-F .note{background:var(--bad-soft)}
+.hidden-review .elev,.hidden-review .note,.hidden-review .pill{display:none}
+/* Begrepp */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.term{perspective:800px;min-height:130px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left}
+.term .in{display:grid;height:100%;min-height:130px;transition:transform .4s;transform-style:preserve-3d}
+.term.flip .in{transform:rotateY(180deg)}
+.term .f,.term .b{grid-area:1/1;backface-visibility:hidden;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--surface);display:flex;flex-direction:column;justify-content:center}
+.term .f{font-family:var(--display);font-weight:700;font-size:19px}
+.term .f small{font:500 12px var(--body);color:var(--muted);margin-top:6px}
+.term .b{transform:rotateY(180deg);font-size:14px;background:var(--ink-soft)}
+@media (prefers-reduced-motion: reduce){.term .in,.progress>div{transition:none}}
+@media (max-width:480px){.aq .body{padding-left:14px}.score{font-size:44px}}
 </style>
-</head>
-<body>
+
 <div class="wrap">
-<header>
-  <h1>Geografiprovet<small>Kartor · Himlakroppen jorden · Stenplaneten</small></h1>
-  <button class="iconbtn" id="themeBtn" aria-label="Byt färgtema">🌓 Tema</button>
-</header>
-<main id="app"></main>
-<footer>Frågorna bygger på boken (s. 9–13, 16–23, 66–70, 72–75) och anteckningarna i häftet. Fungerar utan internet.</footer>
-</div>
-<script>
-// Kapitel: k1 = Kartor och gradnät, k2 = Himlakroppen jorden, k6 = Stenplaneten
-// Flerval: [kapitel, fråga, rätt svar, [fel svar], förklaring, källa]
-const MC = [
-// ---------- KAPITEL 1 ----------
-["k1","Vad är en karta?","En förenklad och förminskad bild av en plats eller ett område",["En exakt kopia av verkligheten i samma storlek","En bok med en samling kartor","Ett fotografi taget från en satellit"],"En karta är en avskalad (förenklad) och förminskad avbildning av en plats eller ett område.","Boken s. 9 + häftet"],
-["k1","Vad är en atlas?","En bok med en samling kartor",["En karta över hela världen","En jordglob","En sorts kompass"],"En atlas är en bok med en samling kartor.","Häftet"],
-["k1","Vad anger kartans skala?","I vilken grad kartan är förminskad i förhållande till verkligheten",["Vilka färger kartan använder","Åt vilket håll norr ligger","Hur gammal kartan är"],"Skalan anger hur mycket kartan är förminskad jämfört med verkligheten.","Boken s. 9 + häftet"],
-["k1","Vad är karttecken?","Linjer, punkter eller figurer som visar vad som finns på kartan",["Kartans rubrik","Siffrorna i gradnätet","Namnet på den som gjort kartan"],"Det som visas på kartan märks ut med karttecken, t.ex. linjer, punkter eller figurer i olika former och storlekar.","Boken s. 9 + häftet"],
-["k1","Vad gör teckenförklaringen?","Den förklarar vad karttecknen, figurerna och färgerna betyder",["Den visar åt vilket håll norr ligger","Den anger kartans skala","Den talar om var på jorden kartan ligger"],"Teckenförklaringen finns i anslutning till kartan och förklarar vad karttecknen betyder.","Boken s. 9, 12 + häftet"],
-["k1","Vad betyder skalan 1:10 000?","1 cm på kartan motsvarar 100 m i verkligheten",["1 cm på kartan motsvarar 10 km i verkligheten","1 cm på kartan motsvarar 10 m i verkligheten","1 cm på kartan motsvarar 1 km i verkligheten"],"1:10 000 betyder att 1 cm på kartan = 10 000 cm i verkligheten. 10 000 cm = 100 m.","Boken s. 12"],
-["k1","Vad betyder det om det står 1:40 000 på en karta?","1 cm på kartan motsvarar 400 m i verkligheten",["1 cm på kartan motsvarar 40 m i verkligheten","1 cm på kartan motsvarar 4 km i verkligheten","1 cm på kartan motsvarar 40 km i verkligheten"],"1 cm = 40 000 cm i verkligheten. 40 000 cm = 400 m.","Häftet (frågor kap 1, nr 14)"],
-["k1","Vad är bra med en skalstock?","Sträckan förblir i rätt längd även om du förstorar eller förminskar kartan",["Den visar åt vilket håll norr ligger","Den visar hur högt över havet ett område ligger","Den förklarar vad färgerna betyder"],"Skalstocken visar direkt i vilken proportion avstånden avbildats. Oavsett om du förminskar eller förstorar kartan kommer sträckan att förbli i rätt längd.","Boken s. 12"],
-["k1","Vad brukar grönt betyda på en terrängkarta (referenskarta)?","Lågland eller en geografisk depression",["Skog","Höga berg","Sjöar och hav"],"På terrängkartor (referenskartor) används grönt för lågland eller geografisk depression. På en vegetationskarta betyder grönt oftast skog. Samma färg kan alltså betyda olika saker på olika kartor!","Boken s. 9"],
-["k1","Vad symboliserar grönt oftast på en vegetationskarta?","Skog",["Lågland","Motorvägar","Geografiska depressioner"],"På en vegetationskarta symboliserar grönt oftast skog, medan grönt på en terrängkarta betyder lågland.","Boken s. 9"],
-["k1","Hur är motorvägar oftast utmärkta på en vägkarta?","Med tjocka linjer",["Med tunna linjer","Med gröna punkter","Med streckade blå linjer"],"På vägkartor är motorvägar utmärkta med tjocka linjer, mindre vägar med tunnare linjer.","Boken s. 9"],
-["k1","Vilken sorts karta använder man för att till exempel visa folktätheten i Europa?","En temakarta (tematisk karta)",["En terrängkarta","En guidekarta","Ett sjökort"],"Med en temakarta kan man åskådliggöra ett visst tema, till exempel folktätheten i Europa.","Boken s. 9"],
-["k1","Vilken karta är oumbärlig när du rör dig i naturen?","Terrängkarta",["Temakarta","Politisk karta","Historisk karta"],"En terrängkarta är oumbärlig när du rör dig i naturen, t.ex. i Noux nationalpark.","Boken s. 9"],
-["k1","Vad är Carta Marina?","En historisk karta från år 1539 gjord av Olaus Magnus",["En digital karttjänst på internet","En satellitbild av Norden","Ett sjökort över Stilla havet"],"Carta Marina är en historisk karta från år 1539, gjord av Olaus Magnus.","Boken s. 9"],
-["k1","Vad kallas regional och platsbunden information med ett annat ord?","Geodata (geografisk information)",["Karttecken","Kartprojektion","Teckenförklaring"],"Regional och platsbunden information kallas geografisk information eller geodata och kan visualiseras med kartor.","Boken s. 9"],
-["k1","Varför är alla kartor generaliseringar av verkligheten?","Det är omöjligt att rita alla detaljer i terrängen på en karta",["Kartritare vill dölja hemliga platser","Satelliter kan inte fotografera detaljer","Det är förbjudet att rita exakta kartor"],"Alla kartor är generaliseringar eftersom det är omöjligt att rita alla detaljer i terrängen på en karta.","Boken s. 9"],
-["k1","Vilket av följande är ett sätt att samla in information för att skapa kartor?","Satellitbilder och fotografier tagna från flygplan",["Teckenförklaringar","Kompassrosor","Skalstockar"],"Man använder satelliter och flygplan. Bilderna kompletteras med mätningar i terrängen och information från andra källor, som statistik och intervjuer.","Boken s. 10"],
-["k1","Vad är en fördel med digitala kartor jämfört med papperskartor?","De innehåller mer information och är lättare att uppdatera",["De är alltid helt verklighetstrogna","De behöver ingen skala","De visar inga detaljer"],"Digitala kartor innehåller mer information och är lättare att uppdatera än traditionella papperskartor. De kan också hitta bästa rutten.","Boken s. 10"],
-["k1","Vad visar satellitbilderna från Iguazú från 1973 och 2011?","Att stora delar av regnskogen har röjts till odlingsmark",["Att en ny vulkan har bildats","Att havsnivån har sjunkit","Att en stad har byggts i nationalparken"],"I nationalparken Iguazú (gränsar till Argentina, Brasilien och Paraguay) har stora delar av regnskogen röjts till odlingsmark. Förändringen syns på satellitbilderna.","Boken s. 10"],
-["k1","Varför är världskartor aldrig helt verklighetstrogna?","Det går inte att trycka ut jordklotets yta på en plan yta utan att töja ut eller söndra den",["Jorden är för stor för att fotograferas","Kartritarna gör alltid fel","Haven rör sig hela tiden"],"Världskartor är tvådimensionella avbildningar av det tredimensionella jordklotet. Ytan kan inte plattas ut utan att töjas eller gå sönder.","Boken s. 10–11"],
-["k1","Var är ytor, avstånd och vinklar alla korrekta?","Bara på en jordglob",["På alla världskartor","På digitala kartor","På terrängkartor"],"Det är bara på en jordglob som ytor, avstånd och vinklar är korrekta.","Boken s. 11"],
-["k1","Vad är en kartprojektion?","Ett sätt att avbilda jordklotet på en plan yta",["En karta som projiceras på en vägg","En lista med karttecken","En karta från 1500-talet"],"Kartprojektioner gör det möjligt att avbilda jordklotet på en plan yta. En del förvränger ytor, andra avstånd eller vinklar.","Boken s. 11"],
-["k1","Hur stor del av jordklotets yta består av vatten?","71 %",["50 %","61 %","81 %"],"71 % av jordklotets yta består av vatten.","Boken s. 11"],
-["k1","Vilket är världens största ocean?","Stilla havet",["Atlanten","Indiska oceanen","Ishavet"],"Stilla havet (165,3 milj. km²) sträcker sig över mer än en tredjedel av jordytan.","Boken s. 11"],
-["k1","Vilket av de fem stora haven är minst?","Ishavet",["Antarktiska oceanen","Indiska oceanen","Atlanten"],"Ishavet är 14,1 milj. km². Antarktiska oceanen 20,3, Indiska oceanen 73,6, Atlanten 106,4 och Stilla havet 165,3 milj. km².","Boken s. 11"],
-["k1","Vilken världsdel är störst?","Asien",["Afrika","Nordamerika","Antarktis"],"Asien är 44,6 milj. km². Afrika kommer därefter med 30,1 milj. km².","Boken s. 11"],
-["k1","Vilken världsdel är minst?","Australien och Oceanien",["Europa","Antarktis","Sydamerika"],"Australien och Oceanien är 9,0 milj. km², Europa 10,2 milj. km².","Boken s. 11"],
-["k1","Hur många världsdelar finns det?","Sju",["Fem","Sex","Åtta"],"Det finns sju världsdelar: Europa, Asien, Afrika, Nordamerika, Sydamerika, Australien och Oceanien samt Antarktis.","Boken s. 11 + häftet"],
-["k1","Vad heter kontinenten som vi bor på?","Eurasien",["Europa","Skandinavien","Pangea"],"Europa och Asien utgör tillsammans kontinenten Eurasien.","Boken s. 11 + häftet"],
-["k1","Hur högt är Mount Everest enligt boken?","8 850 m",["6 961 m","10 994 m","4 810 m"],"Mount Everest är 8 850 m. Marianergraven är 10 994 m djup.","Boken s. 11"],
-["k1","Vad är det djupaste stället som visas på världskartan i boken?","Marianergraven",["Atlantiska centralryggen","San Andreas-förkastningen","Rhendalen"],"Marianergraven är 10 994 m djup.","Boken s. 11"],
-["k1","Vilket av följande hör INTE till det man hittar på en bra karta?","Ett foto på den som ritat kartan",["Väderstreck","Skala","Teckenförklaring"],"På en bra karta hittar du väderstreck, skala, teckenförklaring och en rubrik.","Boken s. 12"],
-["k1","Vad anger rubriken på en karta?","Var området ligger eller vad kartan handlar om",["Hur mycket kartan är förminskad","Åt vilket håll norr ligger","Vad färgerna betyder"],"Rubriken anger var området ligger eller vad kartan handlar om.","Boken s. 12"],
-["k1","Vad använder vi koordinater till?","Att ange positionen för en plats",["Att mäta hur högt ett berg är","Att räkna ut skalan","Att visa vilken tidszon det är"],"Vi använder koordinatsystem (gradnät) för att ange positionen för en plats.","Boken s. 12 + häftet"],
-["k1","Breddgrader anger position i förhållande till …","ekvatorn",["nollmeridianen","nordpolen","datumgränsen"],"Med breddgrader anger vi position i förhållande till ekvatorn, som är breddgrad 0.","Boken s. 12"],
-["k1","Längdgrader anger position i förhållande till …","nollmeridianen",["ekvatorn","Kräftans vändkrets","norra polcirkeln"],"Med längdgrader anger vi position i förhållande till längdgraden 0, nollmeridianen.","Boken s. 12"],
-["k1","Var går nollmeridianen?","Genom Greenwich i London",["Genom Helsingfors","Genom Stilla havet","Genom Nordpolen och Paris"],"Nollmeridianen går genom observatoriet i Greenwich, London.","Boken s. 12–13 + häftet"],
-["k1","Vad heter strecket som går mitt över jorden från väster till öster?","Ekvatorn",["Nollmeridianen","Datumgränsen","Norra polcirkeln"],"Ekvatorn går runt jorden i öst–västlig riktning och är breddgrad 0. (Nollmeridianen går från norr till söder.)","Häftet (frågor kap 1, nr 10)"],
-["k1","Vad heter strecket som går från norr till söder genom Greenwich?","Nollmeridianen",["Ekvatorn","Kräftans vändkrets","Stenbockens vändkrets"],"Nollmeridianen går i nord–sydlig riktning genom Greenwich och är längdgrad 0.","Häftet (frågor kap 1, nr 11)"],
-["k1","I vilken riktning går breddgraderna (latitud)?","Öst–västlig riktning",["Nord–sydlig riktning","Diagonalt","Runt polerna i cirklar som korsar ekvatorn"],"Breddgrader (latitud) är linjer i öst–västlig riktning.","Häftet (gradnät)"],
-["k1","I vilken riktning går längdgraderna (longitud)?","Nord–sydlig riktning",["Öst–västlig riktning","Parallellt med ekvatorn","De går bara på södra halvklotet"],"Längdgrader (longitud) är linjer i nord–sydlig riktning, från pol till pol.","Häftet (gradnät)"],
-["k1","Vad skiljer ekvatorn åt?","Norra och södra halvklotet",["Västra och östra halvklotet","Två tidszoner","Två litosfärplattor"],"Ekvatorn skiljer södra och norra halvklotet från varandra. Den är den längsta breddgraden.","Häftet (gradnät)"],
-["k1","Vad skiljer nollmeridianen åt?","Västra och östra halvklotet",["Norra och södra halvklotet","Lågland och högland","Dag och natt"],"Nollmeridianen skiljer västra och östra halvklotet. I Greenwich kan du stå med en fot på varje halvklot.","Boken s. 13 + häftet"],
-["k1","Vilken breddgrad är den längsta?","Ekvatorn",["Norra polcirkeln","Kräftans vändkrets","Nollmeridianen"],"Ekvatorn är den längsta breddgraden.","Häftet (gradnät)"],
-["k1","Vad är en plats koordinater?","Skärningspunkten mellan platsens breddgrad och längdgrad",["Platsens höjd över havet","Avståndet till ekvatorn i km","Platsens tidszon"],"Koordinaterna för en bestämd plats är bredd- och längdgradernas skärningspunkt.","Boken s. 12"],
-["k1","Vilka koordinater har Helsingfors?","60°N, 24°E",["24°N, 60°E","60°S, 24°W","50°N, 24°E"],"Helsingfors ligger på 60 grader nordlig bredd och 24 grader östlig längd.","Boken s. 13 + häftet"],
-["k1","Vilken stad har koordinaterna 8°N, 79°W?","Panama City",["Peking","Helsingfors","London"],"Panama City ligger på 8°N, 79°W (uppgift i häftet med atlasen).","Häftet (koordinatuppgift)"],
-["k1","Vilken stad har koordinaterna 40°N, 116°E?","Peking (Beijing)",["Panama City","Helsingfors","San Francisco"],"Peking/Beijing ligger på 40°N, 116°E.","Häftet (koordinatuppgift)"],
-["k1","Vad kallas områden som ligger lägre än 200 m över havet?","Lågland",["Högland","Geografiska depressioner","Platåer"],"Områden lägre än 200 m över havet kallas lågland. Högre områden kallas högland eller berg.","Boken s. 12"],
-["k1","Vad kallas landområden som ligger under havsytans nivå?","Geografiska depressioner",["Lågland","Djuphavsgravar","Horstar"],"Landområden som ligger under havsytans nivå kallas geografiska depressioner.","Boken s. 12 + häftet"],
-["k1","Vilket väderstreck ligger mittemellan norr och öster?","Nordost (NE)",["Nordväst (NW)","Sydost (SE)","Sydväst (SW)"],"Mellan norr (N) och öster (E) ligger nordost (NE, northeast).","Boken s. 13 + häftet"],
-["k1","Vad heter sydväst på engelska?","Southwest (SW)",["Southeast (SE)","Northwest (NW)","Northeast (NE)"],"Sydväst = southwest, SW.","Häftet (frågor kap 1, nr 12)"],
-["k1","Vad betyder förkortningen E på en kompassros?","Öster (East)",["Ekvatorn","Europa","Väster"],"E = East = öster. W = West = väster.","Boken s. 13 + häftet"],
-["k1","Vad studerar en geograf?","Jordklotet, människan och naturen och växelverkan mellan dem",["Bara bergarter och mineraler","Bara stjärnor och planeter","Bara historiska händelser"],"En geograf studerar jordklotet, människan och naturen, växelverkan och människans beteende i den ständigt föränderliga världen.","Häftet (frågor kap 1, nr 1)"],
-["k1","Var utvecklades vetenskapen geografi?","I antikens Grekland",["I Kina på 1900-talet","I Finland","I antikens Egypten"],"Geografin utvecklades i antikens Grekland.","Häftet (frågor kap 1, nr 2)"],
-["k1","Vad heter ön som New York ligger på?","Manhattan",["Island","Hawaii","Teneriffa"],"New York ligger på ön Manhattan.","Häftet (frågor kap 1, nr 3)"],
-["k1","Vad är speciellt med observatoriet i Greenwich?","Där kan man stå med en fot på östra och en på västra halvklotet",["Där korsar ekvatorn nollmeridianen","Där går datumgränsen","Där är det midnattssol hela sommaren"],"Genom observatoriet går nollmeridianen, som alla längdgrader och tidszoner har som utgångspunkt.","Boken s. 13"],
-["k1","Vilken karttyp är gjord för sjöfart?","Sjökort",["Bilatlas","Orienteringskarta","Befolkningskarta"],"Sjökort är en av karttyperna i dina anteckningar. Den är till för den som färdas på sjön.","Häftet (typer av kartor)"],
-// ---------- KAPITEL 2 ----------
-["k2","Hur lång tid tar det för jorden att snurra ett varv kring sin egen axel?","Ett dygn (ca 24 timmar)",["En månad","Ett år","En vecka"],"Ett dygn är den tid det tar för jorden att rotera ett varv kring sin egen axel: 23 timmar och 56 minuter, alltså ungefär 24 timmar.","Boken s. 21 + häftet"],
-["k2","Hur lång tid tar det för månen att snurra ett varv runt jorden?","Ungefär en månad (ca 29 dygn)",["Ett dygn","Ett år","En vecka"],"Det tar 29 dygn, 12 timmar och 44 minuter för månen att rotera ett varv kring jorden.","Boken s. 20–21 + häftet"],
-["k2","Hur lång tid tar det för jorden att snurra ett varv runt solen?","Ett år (ca 365 dygn)",["Ett dygn","En månad","100 dygn"],"Ett år är ungefär 365 dygn och 6 timmar.","Boken s. 20–21 + häftet"],
-["k2","Varför lägger man till en skottdag (29.2) vart fjärde år?","För att året egentligen är ungefär 365 dygn och 6 timmar långt",["För att jorden snurrar snabbare på vintern","För att månen ska hinna runt jorden","För att februari annars blir för lång"],"Ett år är ca 365 dygn och 6 timmar. För att jämna ut tiden lägger man till en dag i februari vart fjärde år.","Boken s. 21"],
-["k2","Hur många dygn har ett skottår?","366",["365","364","367"],"Ett kalenderår består av 365 dygn, ett skottår av 366 dygn.","Boken s. 21"],
-["k2","Åt vilket håll snurrar jorden runt sin egen axel?","Österut, alltså motsols",["Västerut, alltså medsols","Norrut","Den snurrar inte"],"Jordklotet snurrar österut (motsols). Därför ser det ut som om solen stiger i öst och går ner i väst.","Boken s. 21 + häftet"],
-["k2","Varför ser det ut som om solen stiger i öst och går ner i väst?","För att jorden snurrar österut",["För att solen kretsar runt jorden","För att jordaxeln lutar","För att månen drar i solen"],"Eftersom jordklotet snurrar österut, motsols, ser det ut som om solen stiger i öst och går ner i väst.","Boken s. 21"],
-["k2","Vad orsakar växlingarna mellan natt och dag?","Jordens rotation kring sin egen axel",["Jordaxelns lutning","Månens dragningskraft","Avståndet till solen"],"Rotationsrörelsen orsakar växlingarna mellan natt och dag.","Boken s. 21"],
-["k2","Vad beror årstiderna på?","Att jordaxeln lutar, så att norra och södra halvklotet turvis lutar mot solen",["Att jorden ibland är närmare solen","Att månen skymmer solen","Att jorden snurrar runt sin axel"],"Årstiderna beror på jordaxelns lutning. När norra halvklotet lutar mot solen får det mer ljus och värme och det är sommar där.","Boken s. 20"],
-["k2","Vad skulle hända om jordaxeln inte lutade?","Vi skulle inte ha några årstider",["Det skulle alltid vara natt","Jorden skulle sluta snurra","Månen skulle försvinna"],"Om jorden skulle kretsa kring solen utan lutning i förhållande till omloppsbanan skulle vi inte ha några årstider.","Boken s. 20"],
-["k2","Hur snabbt färdas jorden runt solen?","Ca 107 200 km i timmen",["Ca 1 072 km i timmen","Ca 100 km i timmen","Ca 10 720 000 km i timmen"],"Jorden kretsar kring solen med en hastighet på 107 200 km i timmen.","Boken s. 20"],
-["k2","Hur tror forskare att månen bildades?","En annan himlakropp kolliderade med jorden och lossat material bildade månen",["Månen fångades in av jordens dragningskraft","Månen är en bit av solen","Månen bildades av is från en komet"],"Forskare tror att lutningen beror på att jorden träffades av en annan himlakropp kort efter sin uppkomst. Av det lossade materialet skapades månen.","Boken s. 20"],
-["k2","När infaller sommarsolståndet?","20, 21 eller 22 juni",["20 eller 21 mars","22 eller 23 september","21 eller 22 december"],"Sommarsolståndet 20, 21 eller 22.6. Då lyser solen vinkelrätt mot Kräftans vändkrets.","Boken s. 16 + häftet"],
-["k2","När infaller vintersolståndet?","21 eller 22 december",["20, 21 eller 22 juni","20 eller 21 mars","22 eller 23 september"],"Vintersolståndet 21 eller 22.12. Då lyser solen vinkelrätt mot Stenbockens vändkrets.","Boken s. 17 + häftet"],
-["k2","När infaller vårdagjämningen?","20 eller 21 mars",["22 eller 23 september","21 eller 22 december","1 maj"],"Vårdagjämningen 20 eller 21.3. Solen lyser vinkelrätt mot ekvatorn.","Boken s. 17 + häftet"],
-["k2","När infaller höstdagjämningen?","22 eller 23 september",["20 eller 21 mars","21 eller 22 december","20, 21 eller 22 juni"],"Höstdagjämningen 22 eller 23.9. Solen lyser vinkelrätt mot ekvatorn.","Boken s. 17 + häftet"],
-["k2","Vad är speciellt med vår- och höstdagjämningen?","Dag och natt är lika långa över hela jordklotet",["Det är midnattssol på hela jorden","Dagen är som längst","Solen står i zenit vid polcirklarna"],"Vid dagjämningarna lyser solen vinkelrätt mot ekvatorn och dag och natt är lika långa över hela jordklotet.","Boken s. 17 + häftet"],
-["k2","Vad kännetecknar sommarsolståndet (på norra halvklotet)?","Dagen är som längst och natten som kortast",["Dagen är som kortast och natten som längst","Dag och natt är lika långa","Solen lyser vinkelrätt mot ekvatorn"],"Vid sommarsolståndet står solen högst på norra halvklotet. Dagen är längst och natten kortast.","Boken s. 16, 20 + häftet"],
-["k2","Vad kännetecknar vintersolståndet (på norra halvklotet)?","Dagen är som kortast och natten som längst",["Dagen är som längst och natten som kortast","Dag och natt är lika långa","Det är midnattssol på nordkalotten"],"Vid vintersolståndet är det vinter på norra halvklotet och polarnatt på nordkalotten. Natten är som längst.","Boken s. 17 + häftet"],
-["k2","Mot vilken breddgrad lyser solen vinkelrätt vid sommarsolståndet?","Kräftans vändkrets",["Stenbockens vändkrets","Ekvatorn","Norra polcirkeln"],"Vid sommarsolståndet lyser solen vinkelrätt mot Kräftans vändkrets.","Boken s. 16"],
-["k2","Mot vilken breddgrad lyser solen vinkelrätt vid vintersolståndet?","Stenbockens vändkrets",["Kräftans vändkrets","Ekvatorn","Södra polcirkeln"],"Vid vintersolståndet lyser solen vinkelrätt mot Stenbockens vändkrets.","Boken s. 17"],
-["k2","Vad råder på sydkalotten vid vintersolståndet i december?","Midnattssol",["Polarnatt","Dagjämning","Vinter"],"I december är det sommar på södra halvklotet, och söder om polcirkeln, på sydkalotten, råder midnattssol.","Boken s. 17"],
-["k2","Vad är midnattssol?","När solen är uppe dygnet runt och inte går ner under horisonten",["När solen lyser vinkelrätt mot ekvatorn","När månen lyser starkt på natten","När solen går ner exakt vid midnatt"],"Norr om norra polcirkeln går solen på sommaren inte ner under horisonten. Det kallas midnattssol.","Boken s. 16 + häftet"],
-["k2","Vad kallas den tid då solen inte stiger över horisonten?","Polarnatt eller midvintermörker",["Midnattssol","Dagjämning","Skymning"],"Den tid då solen inte stiger ovanför horisonten kallas polarnatt eller midvintermörker.","Boken s. 16, 21 + häftet"],
-["k2","Hur länge varar midnattssolen vid norra polcirkeln jämfört med Nordpolen?","Ett dygn vid polcirkeln, ett halvår på Nordpolen",["Ett halvår vid polcirkeln, ett dygn på Nordpolen","En vecka på båda ställena","Lika länge på båda ställena"],"Midnattssolen pågår i ett dygn vid norra polcirkeln och ett halvår på Nordpolen. Ju närmare polen, desto längre.","Boken s. 16"],
-["k2","Vad är nordkalotten?","Området norr om norra polcirkeln",["Området mellan ekvatorn och Kräftans vändkrets","Isen runt Sydpolen","En annan benämning på Ishavet"],"Nordkalotten är området norr om norra polcirkeln.","Boken s. 16 + häftet"],
-["k2","På vilken breddgrad ligger norra polcirkeln?","66,5°N",["23,5°N","0°","90°N"],"Norra polcirkeln ligger på 66,5°N. Norr om den går solen inte ner på sommaren och inte upp på vintern.","Häftet (speciella breddgrader)"],
-["k2","På vilken breddgrad ligger Kräftans vändkrets?","23,5°N",["66,5°N","23,5°S","45°N"],"Kräftans vändkrets på 23,5°N är den nordligaste punkten där solen kan stå i zenit.","Häftet (speciella breddgrader)"],
-["k2","På vilken breddgrad ligger Stenbockens vändkrets?","23,5°S",["23,5°N","66,5°S","0°"],"Stenbockens vändkrets på 23,5°S är den sydligaste punkten där solen kan stå i zenit.","Häftet (speciella breddgrader)"],
-["k2","Vad betyder att solen står i zenit?","Solen lyser vinkelrätt rakt uppifrån, så skuggan hamnar bara under fötterna",["Solen står precis vid horisonten","Solen syns inte alls","Solen och månen syns samtidigt"],"Zenit: solen lyser vinkelrätt rakt uppifrån och skuggan finns endast under fötterna.","Häftet (speciella breddgrader)"],
-["k2","Vad avgränsar belysningszonerna?","Vändkretsarna och polcirklarna",["Längdgraderna","Tidszonsgränserna","Kontinenternas kuster"],"Belysningszonerna beror på strålningsskillnader. Vändkretsarna och polcirklarna avgränsar zonerna.","Boken s. 20"],
-["k2","I vilken belysningszon kommer mörkret fort och vid samma klockslag året om?","Tropikerna",["Mellanbredderna","Polarkalotterna","Nordkalotten"],"I tropikerna står solen högt på himlen. Mörkret kommer fort och vid samma klockslag året om.","Boken s. 20"],
-["k2","Vad är typiskt för mellanbredderna?","Stor skillnad mellan sommar och vinter och lång skymning och gryning",["Solen står alltid högt","Det är polarnatt halva året","Mörkret kommer vid samma klockslag året om"],"På mellanbredderna, mellan vändkretsarna och polcirklarna, är skillnaden stor mellan sommar och vinter. Skymning och gryning pågår länge.","Boken s. 20"],
-["k2","Vad är typiskt för polarkalotterna?","Polarnatt och midnattssol, och solen står alltid lågt",["Solen står alltid högt på himlen","Dag och natt är alltid lika långa","Det är aldrig snö"],"På polarkalotterna varar polarnatten och midnattssolen längre ju närmare polerna man kommer. Solen står alltid lågt.","Boken s. 20"],
-["k2","Hur länge pågår polarnatten i Utsjoki?","Ungefär två månader (27.11–17.1)",["Ett dygn","Ett halvår","En vecka"],"I Utsjoki pågår polarnatten i två månader, från 27.11 till 17.1.","Boken s. 23"],
-["k2","När firar man jul i Australien?","Mitt i sommaren",["Mitt i vintern","På hösten","Under polarnatten"],"Australien ligger på södra halvklotet, så julen inträffar mitt i sommaren där.","Boken s. 17"],
-["k2","Hur uppkommer norrsken?","När partiklar som slungats ut från solen krockar mot atmosfären",["När solljus reflekteras i snön","När månen lyser på isen","När vulkaner får utbrott"],"Norrsken uppkommer när partiklar från solen krockar mot atmosfären. På grund av jordens magnetfält hamnar partiklarna närmare polerna.","Boken s. 21"],
-["k2","Varför är norrsken vanligast nära polerna?","Jordens magnetfält gör att solpartiklarna hamnar närmare polerna",["Det är kallast där","Där finns mest snö","Där är atmosfären tunnast"],"På grund av formen på jordens magnetfält hamnar partiklarna närmare jorden vid polerna. Därför är norrsken vanligast på polarkalotterna.","Boken s. 21"],
-["k2","Hur många tidszoner är jordklotet indelat i?","24",["12","36","7"],"Jordklotet delas in i 24 tidszoner.","Boken s. 22 + häftet"],
-["k2","Vad är UTC?","Den universella tiden, tiden vid nollmeridianen",["Tiden i Finland","Tiden vid datumgränsen","Tiden på Nordpolen"],"Den universella tiden som alla andra tider jämförs med är UTC, tiden vid nollmeridianen.","Boken s. 22 + häftet"],
-["k2","Vilken tidszon ligger Finland i?","UTC +2",["UTC −2","UTC +1","UTC 0"],"Finland ligger i tidszonen UTC +2, alltså två timmar före UTC.","Boken s. 22 + häftet"],
-["k2","Om klockan är 10.00 UTC, vad är klockan i Finland?","12.00",["8.00","10.00","11.00"],"Finland ligger i UTC +2, alltså två timmar före. 10 + 2 = 12.","Boken s. 22"],
-["k2","Du reser österut och passerar en tidszonsgräns. Vad gör du med klockan?","Ställer den framåt",["Ställer den bakåt","Låter den vara","Ställer den 12 timmar fram"],"När du reser österut ställer du klockan framåt. Västerut ställer du den bakåt.","Boken s. 22 + häftet"],
-["k2","Om du reser från Finland till Kina, ställer du klockan framåt eller bakåt?","Framåt",["Bakåt","Ingen ändring","Det beror på årstiden"],"Kina ligger öster om Finland, så du ställer klockan framåt.","Häftet (repetitionsfrågor kap 2)"],
-["k2","Om du reser från Finland till USA, ställer du klockan framåt eller bakåt?","Bakåt",["Framåt","Ingen ändring","Det beror på årstiden"],"USA ligger väster om Finland, så du ställer klockan bakåt.","Häftet (repetitionsfrågor kap 2)"],
-["k2","Vad använde man förr i stället för UTC?","GMT, Greenwich Mean Time",["CET, Central European Time","EET, Eastern European Time","Datumgränsen"],"Förr användes Greenwich Mean Time (GMT) som referens för världstiden. Nu används UTC (Coordinated Universal Time).","Boken s. 22"],
-["k2","Vilken meridian följer den internationella datumgränsen?","180-gradersmeridianen genom Stilla havet",["Nollmeridianen genom London","90-gradersmeridianen genom Indien","Ekvatorn"],"Den internationella datumgränsen följer 180-gradersmeridianen, som går genom Stilla havet.","Boken s. 23"],
-["k2","Var möts alla längdgrader och tidszoner?","Vid Nordpolen och Sydpolen",["Vid ekvatorn","I Greenwich","Vid datumgränsen"],"På Syd- och Nordpolen möts alla längdgrader och tidszoner. Där kan du fira nyår ett helt dygn genom att gå runt polen.","Boken s. 23"],
-["k2","Vad är solen?","En medelstor stjärna",["En gasplanet","En jättestor komet","En planet av smält sten"],"Solen är en medelstor stjärna vars gasreaktioner orsakar strålning, som synligt ljus.","Boken s. 18"],
-["k2","Vilken planet i ordningen från solen är jorden?","Den tredje",["Den första","Den andra","Den fjärde"],"Jorden är den tredje planeten från solen (Merkurius, Venus, Jorden, Mars …).","Boken s. 18"],
-["k2","Vilka två typer av planeter finns i vårt solsystem?","Stenplaneter och gasplaneter",["Isplaneter och eldplaneter","Små och stora planeter","Inre och yttre månar"],"Stenplaneterna (Merkurius, Venus, Jorden, Mars) består av smulten och fast sten. Gasplaneterna (Jupiter, Saturnus, Uranus, Neptunus) består huvudsakligen av gaser och vätskor.","Boken s. 18 + häftet"],
-["k2","Vilken av dessa är en gasplanet?","Jupiter",["Mars","Venus","Merkurius"],"Gasplaneterna är Jupiter, Saturnus, Uranus och Neptunus.","Boken s. 18"],
-["k2","Vilken av dessa är en stenplanet?","Mars",["Saturnus","Neptunus","Uranus"],"Stenplaneterna är Merkurius, Venus, Jorden och Mars.","Boken s. 18"],
-["k2","Vad kallas en sten som tar sig genom atmosfären och landar på jorden?","Meteorit",["Meteor","Asteroid","Komet"],"En meteoroid som fattar eld i atmosfären syns som ett stjärnfall (meteor). En meteor som når jordytan kallas meteorit.","Boken s. 18 + häftet"],
-["k2","Vad är ett stjärnfall?","En meteoroid som fattar eld när den kommer in i jordens atmosfär",["En stjärna som faller ner på jorden","En komet med lång svans","En planet som exploderar"],"När en meteoroid kommer in i jordens atmosfär fattar den eld och vi kan se ett stjärnfall.","Boken s. 18"],
-["k2","Vad består en komet av?","Is, snö och stendamm",["Smält sten","Bara gas","Järn"],"En komet är en himlakropp av is, snö och stendamm. Nära solen smälter ytan och en svans bildas.","Boken s. 18"],
-["k2","Vad är Pluto?","En dvärgplanet",["En gasplanet","En stenplanet","En komet"],"Dvärgplaneter, som Pluto, är små och runda himlakroppar som är mindre än vanliga planeter.","Boken s. 18"],
-["k2","Vad är en asteroid?","En oregelbundet formad, stenig himlakropp som är mindre än en planet",["En liten stjärna","En måne runt Jupiter","Ett gasmoln"],"Asteroider är oregelbundet formade, steniga himlakroppar som är mindre än planeter.","Boken s. 18"],
-["k2","Vad heter vår galax?","Vintergatan",["Solsystemet","Andromeda","Pangea"],"Vårt solsystem ligger i ett av universums många stjärnsystem, galaxer. Vår galax heter Vintergatan.","Boken s. 18 + häftet"],
-["k2","Hur uppkom solsystemet?","En stjärna exploderade och det interstellära mediet, gas och stoft, började förtätas",["Jorden delade sig i flera planeter","Solen fångade in planeter från en annan galax","Två galaxer krockade"],"Solsystemet uppkom när en stjärna i slutet av sin livscykel exploderade och gas och stoft började förtätas.","Boken s. 18"],
-["k2","Vad orsakar tidvattnet?","Månens dragningskraft",["Vinden","Jordens magnetfält","Solens värme"],"Tidvattnet orsakas av månens dragningskraft. Vattennivån stiger och sjunker med ca sex timmars mellanrum.","Boken s. 18"],
-["k2","Hur ofta stiger och sjunker havsvattennivån av tidvattnet?","Med ungefär sex timmars mellanrum",["En gång per månad","En gång per år","Varje minut"],"Havsvattennivån stiger och sjunker med cirka sex timmars mellanrum. I smala sund kan nivån variera med över 10 meter.","Boken s. 18"],
-["k2","Märks tidvattnet i Finland?","Nej, i Finland märker man inte av tidvattnet",["Ja, med över 10 meter","Ja, men bara på vintern","Bara vid midsommar"],"I Finland märker man inte av tidvattnet.","Boken s. 18"],
-["k2","Vad kallas den naturliga värmande effekten i atmosfären?","Växthuseffekten",["Ozonlagret","Fotosyntesen","Tidvattnet"],"Den naturliga värmande effekten kallas växthuseffekten.","Boken s. 19 + häftet"],
-["k2","Vilka av dessa är växthusgaser?","Vattenånga, koldioxid och metan",["Syre, kväve och helium","Ozon, järn och syre","Bara syre"],"Växthusgaser, som vattenånga, koldioxid och metan, släpper igenom solstrålarna och behåller en del av värmen i atmosfären.","Boken s. 19"],
-["k2","Vad skulle jordens medeltemperatur vara utan den naturliga växthuseffekten?","−18 °C",["+15 °C","0 °C","−50 °C"],"Utan den naturliga växthuseffekten skulle medeltemperaturen vara −18 °C i stället för +15 °C.","Boken s. 19 + häftet"],
-["k2","Vad är jordens medeltemperatur tack vare växthuseffekten?","+15 °C",["−18 °C","+30 °C","+5 °C"],"Tack vare växthuseffekten är medeltemperaturen +15 °C i stället för −18 °C.","Boken s. 19"],
-["k2","Varför är växthuseffekten nödvändig för livet på jorden?","Utan den skulle det vara för kallt på jorden för att liv skulle kunna uppstå",["Den ger oss syre","Den skyddar mot jordbävningar","Den skapar tidvattnet"],"Utan växthuseffekten skulle det vara för kallt på jorden för att liv skulle kunna uppstå.","Boken s. 19 + häftet"],
-["k2","Varför pratar man om att växthuseffekten är något dåligt?","Vi släpper ut koldioxid från fossila bränslen, så växthusgaserna ökar och medeltemperaturen stiger",["Den gör att jorden blir för kall","Den förstör ozonlagret direkt","Den gör att månen kommer närmare"],"Förstärkt växthuseffekt: idag ökar växthusgaserna i atmosfären eftersom vi släpper ut koldioxid från fossila bränslen, t.ex. olja och bensin. Jordens medeltemperatur ökar.","Häftet"],
-["k2","Vad kallas solens ljusstrålning som kommer in mot jorden?","Kortvågig strålning",["Långvågig strålning","UV-skydd","Magnetstrålning"],"Ljusstrålningen från solen är kortvågig. Värmestrålningen från jorden är långvågig och en del av den hålls kvar av växthusgaserna.","Häftet (växthuseffekten)"],
-["k2","I vilken av jordens sfärer hittar vi växthuseffekten?","Atmosfären",["Litosfären","Hydrosfären","Biosfären"],"Växthuseffekten finns i atmosfären, gashöljet som omger jorden.","Häftet (repetitionsfrågor kap 2)"],
-["k2","Vad skyddar oss mot skadlig UV-strålning?","Ozonlagret",["Magnetfältet","Litosfären","Tidvattnet"],"I atmosfären omvandlas en del av syret till ozon (O₃). Ozonlagret skyddar oss mot skadlig UV-strålning.","Boken s. 19"],
-["k2","Vad skyddar oss mot skadliga partiklar från solen?","Jordens magnetfält",["Ozonlagret","Hydrosfären","Molnen"],"Jordens magnetfält skyddar oss mot skadliga partiklar från solen.","Boken s. 19"],
-["k2","Vad frigörs vid fotosyntesen?","Syre (O₂)",["Koldioxid","Metan","Ozon direkt"],"Tack vare solljuset kan fotosyntes ske i växterna. Vid fotosyntesen frigörs syre (O₂) i atmosfären.","Boken s. 19"],
-["k2","Vilken sfär är gashöljet som omger jorden?","Atmosfären",["Biosfären","Litosfären","Hydrosfären"],"Atmosfären är det gashölje som omger jorden.","Boken s. 19 + häftet"],
-["k2","Vilken sfär omfattar alla ekosystem och levande organismer på jordklotet?","Biosfären",["Atmosfären","Litosfären","Hydrosfären"],"Biosfären är alla ekosystem och levande organismer på jordklotet.","Boken s. 19 + häftet"],
-["k2","Vilken sfär är jordklotets fasta ytskikt?","Litosfären",["Hydrosfären","Atmosfären","Biosfären"],"Litosfären är jordklotets fasta ytskikt.","Boken s. 19 + häftet"],
-["k2","Vilken sfär omfattar allt vatten på jorden, även i luften?","Hydrosfären",["Atmosfären","Biosfären","Litosfären"],"Hydrosfären är allt vatten i atmosfären, alla hav, sjöar, floder, glaciärer samt vatten i jordmånen och berggrunden.","Boken s. 19 + häftet"],
-["k2","Vad gör att jorden har rätt förutsättningar för liv?","Jordens storlek och lämpliga avstånd till solen",["Att jorden är den största planeten","Att jorden saknar atmosfär","Att jorden har flest månar"],"Jordens storlek och det lämpliga avståndet till solen skapar goda förutsättningar för liv. Här finns flytande vatten och en atmosfär som håller temperaturen på en lagom nivå.","Boken s. 16, 19"],
-// ---------- KAPITEL 6 ----------
-["k6","När uppstod jorden?","För ca 4,5 miljarder år sedan",["För ca 4,5 miljoner år sedan","För ca 300 miljoner år sedan","För ca 45 000 år sedan"],"Jorden uppstod för cirka 4,5 miljarder år sedan då gaser och damm i det tidiga solsystemet förtätades.","Boken s. 66 + häftet"],
-["k6","Hur bildades jordens kärna?","Tunga grundämnen sjönk in mot jordens medelpunkt",["En asteroid slog ner i mitten av jorden","Vatten frös till is i mitten","Lätta gaser samlades i mitten"],"Den unga planeten var ett upphettat magmaklot. Tunga grundämnen sjönk in mot medelpunkten och bildade kärnan.","Boken s. 66"],
-["k6","Vilka fyra delar är jordklotet uppdelat i (utifrån och in)?","Jordskorpan, manteln, yttre kärnan, inre kärnan",["Atmosfären, biosfären, hydrosfären, litosfären","Manteln, jordskorpan, inre kärnan, yttre kärnan","Jordskorpan, magman, lavan, kärnan"],"Utifrån och in: jordskorpan, manteln, den flytande yttre kärnan och den fasta inre kärnan.","Boken s. 67 + häftet"],
-["k6","Vad består jordens kärna huvudsakligen av?","Järn",["Guld","Granit","Is"],"Kärnan består huvudsakligen av järn.","Boken s. 67"],
-["k6","Hur är jordens kärna uppbyggd?","En flytande yttre kärna och en fast inre kärna",["En fast yttre kärna och en flytande inre kärna","Helt flytande","Helt av gas"],"Kärnan delas in i en flytande yttre kärna och en fast inre kärna. Den inre är fast på grund av det höga trycket.","Boken s. 67 + häftet"],
-["k6","Varför är den inre kärnan fast trots att den är jättevarm?","På grund av det höga trycket",["För att den är kall","För att den består av is","För att den är ihålig"],"Enligt anteckningarna är den inre kärnan fast på grund av högt tryck.","Häftet (jordens inre)"],
-["k6","Hur tjock är jordskorpan?","Ca 8 km under havsbotten och upp till 70 km under stora bergskedjor",["Ca 1 km överallt","Ca 500 km","Ca 6 000 km"],"Jordskorpan är bara omkring 8 km tjock på havsbotten men kan vara upp till 70 km under bergskedjor som Himalaya. I häftet: 8–70 km, som ett äppelskal.","Boken s. 67 + häftet"],
-["k6","Vad stämmer om manteln?","Merparten är fast, men under litosfären är stenmaterialet delvis flytande",["Den är helt flytande","Den är det tunnaste lagret","Den består av vatten"],"Den yttre manteln är en del av litosfären. Under litosfären är stenmaterialet delvis flytande, men merparten av manteln är fast. I den inre manteln kan temperaturen vara flera tusen grader.","Boken s. 67"],
-["k6","Vad är ett annat ord för kontinentalplatta?","Litosfärplatta",["Mantelplatta","Kärnplatta","Horst"],"Litosfären är indelad i litosfärplattor, som också kallas kontinentalplattor.","Häftet (instuderingsfrågor kap 6)"],
-["k6","Varför flyter litosfärplattorna på manteln?","De är lättare än stenmaterialet i manteln",["De är ihåliga","De är gjorda av is","Vinden håller uppe dem"],"Plattorna hålls flytande eftersom de är lättare än stenmaterialet i manteln.","Boken s. 68"],
-["k6","Vilka tre saker påverkar litosfärplattornas rörelser?","Tyngdkraften, jordens rotation och magmans strömningar i manteln",["Vinden, regnet och tidvattnet","Månen, solen och stjärnorna","Jordbävningar, tsunamier och vulkaner"],"Tyngdkraften, jordens rotation och magmans strömningar i manteln gör att plattorna långsamt flyttar på sig.","Boken s. 68"],
-["k6","Vad beror strömningarna i manteln på?","Temperaturskillnader i jordklotets inre delar",["Månens dragningskraft","Vindar i atmosfären","Havsströmmar"],"Strömningarna i manteln beror på temperaturskillnader i jordklotets inre delar.","Boken s. 68"],
-["k6","Hur snabbt rör sig litosfärplattorna ungefär?","Ca 1–10 cm per år",["Ca 1–10 meter per år","Ca 1 km per år","De står helt stilla"],"Enligt anteckningarna rör sig plattorna ca 1–10 cm per år. I Atlanten divergerar de med några centimeter per år.","Häftet + boken s. 69"],
-["k6","Vilka är de tre sätt som litosfärplattorna kan röra sig på?","Från varandra, mot varandra och i sidled",["Uppåt, nedåt och runt","Bara mot varandra","Snabbt, långsamt och inte alls"],"Plattorna rör sig mot varandra (kollisionszoner), bort från varandra (spridningszoner) eller i sidled.","Boken s. 68 + häftet"],
-["k6","Vad kallas zoner där plattorna rör sig från varandra (divergerar)?","Spridningszoner",["Kollisionszoner","Förkastningar","Hetfläckar"],"Där plattorna rör sig från varandra (divergerar) kallas spridningszoner. Magma tränger upp och ny havsbotten bildas.","Häftet (kontinentaldrift)"],
-["k6","Vad hette den senaste superkontinenten?","Pangea",["Eurasien","Atlantis","Vintergatan"],"Den senaste superkontinenten, Pangea, bildades för cirka 300 miljoner år sedan och satt ihop i mer än 100 miljoner år.","Boken s. 68 + häftet"],
-["k6","För ungefär hur länge sedan bildades Pangea?","Ca 300 miljoner år sedan",["Ca 4,5 miljarder år sedan","Ca 3 000 år sedan","Ca 30 miljoner år sedan"],"Pangea bildades för cirka 300 miljoner år sedan.","Boken s. 68 + häftet"],
-["k6","Vilka två världsdelars konturer passar ihop som bitar i ett pussel?","Sydamerika och Afrika",["Europa och Australien","Asien och Antarktis","Nordamerika och Australien"],"Om du tittar på en världskarta ser du att Sydamerikas och Afrikas konturer passar in i varandra.","Boken s. 68"],
-["k6","Vad händer vid de mittoceaniska ryggarna?","Plattorna fjärmar sig från varandra och ny oceanbotten bildas av smält sten från manteln",["Två plattor kolliderar och en bergskedja bildas","En platta skjuts under en annan","Plattorna glider i sidled"],"Vid de mittoceaniska ryggarna fjärmar sig litosfärplattorna från varandra och ny oceanbotten bildas hela tiden.","Boken s. 66"],
-["k6","Vad händer när en oceanbottenplatta kolliderar med en kontinentalplatta?","Den oceaniska plattan skjuts in under den kontinentala och en djuphavsgrav uppstår",["Ny oceanbotten bildas","Plattorna glider förbi varandra","En horst bildas"],"Oceanbottenplattan skjuts under kontinentalplattan och det uppstår en djuphavsgrav.","Boken s. 66"],
-["k6","Vad händer när två litosfärplattor kolliderar?","Berggrunden veckar sig och bildar en bergskedja",["Ny havsbotten bildas","En gejser bildas","Plattorna smälter direkt"],"När två plattor kolliderar veckar sig berggrunden och bildar en (veck)bergskedja.","Boken s. 67"],
-["k6","Hur har Atlantiska centralryggen bildats?","Plattorna rör sig från varandra (divergerar) och magma tränger upp och bildar ny havsbotten",["Två plattor har kolliderat","En asteroid slog ner i Atlanten","Plattorna glider i sidled"],"Vid Atlantiska centralryggen rör sig Eurasiska och Afrikanska plattan från Nord- och Sydamerikanska plattan. Atlantens botten utvidgas.","Boken s. 69 + häftet"],
-["k6","Var når Atlantiska centralryggen ovanför havsytan?","Bara på Island",["På Hawaii","I Alperna","På Teneriffa"],"Den mittoceaniska ryggen sträcker sig ovanför havsytan bara på Island. Därför är Island vulkaniskt.","Boken s. 69, 75"],
-["k6","Vilken är världens längsta sammanhängande bergskedja?","Atlantiska centralryggen",["Anderna","Himalaya","Alperna"],"Atlantiska centralryggen är omkring 16 000 km lång och därmed världens längsta sammanhängande bergskedja. Anderna är över 7 000 km.","Boken s. 75"],
-["k6","Blir jorden större när Atlantens botten utvidgas?","Nej, plattorna trycks in under andra plattor och smälter i manteln",["Ja, några cm per år","Ja, men bara vid Island","Nej, för att vattnet avdunstar"],"Det innebär inte att jordklotet blir större. Plattorna trycks in under andra plattor och smälter i manteln.","Boken s. 69"],
-["k6","Vilka är exempel på unga veckbergskedjor?","Himalaya, Anderna och Alperna",["Appalacherna och Uralbergen","Schwarzwald och Vogeserna","Atlantiska centralryggen och Island"],"Himalaya, Anderna och Alperna är unga veckbergskedjor som uppkom för omkring 50–70 miljoner år sedan.","Boken s. 69"],
-["k6","Vilka är exempel på gamla veckbergskedjor?","Appalacherna och Uralbergen",["Himalaya och Anderna","Alperna och Himalaya","Schwarzwald och Vogeserna"],"Appalacherna i USA och Uralbergen i Ryssland är gamla veckbergskedjor, flera hundra miljoner år gamla.","Boken s. 69"],
-["k6","Hur ser unga veckbergskedjor ut?","Höga och branta med spetsiga toppar",["Låga och flacka","Platta som en platå","Som runda kullar"],"De unga veckbergskedjorna är höga och branta med spetsiga toppar. De blir långsamt högre.","Boken s. 69"],
-["k6","Varför är gamla veckbergskedjor lägre och flackare?","De har slitits ner av naturkrafter som vatten, is och vind",["De har sjunkit ner i manteln","De har aldrig varit höga","De har sprängts av människor"],"Gamla veckbergskedjor är lägre och flackare eftersom de har slitits ner av vatten, is och vind.","Boken s. 69"],
-["k6","För hur länge sedan uppkom de unga veckbergskedjorna?","För omkring 50–70 miljoner år sedan",["För 4,5 miljarder år sedan","För 5 000 år sedan","För 300 miljoner år sedan"],"De unga veckbergskedjorna uppkom för omkring 50–70 miljoner år sedan.","Boken s. 69"],
-["k6","Hur har horstar uppkommit?","Efter plötsliga, vertikala rörelser i jordskorpan",["När två plattor kolliderat","Av vulkanutbrott","Av is under istiden"],"Horstar har uppkommit efter plötsliga, vertikala rörelser i jordskorpan, t.ex. Schwarzwald och Vogeserna kring Rhendalen.","Boken s. 69"],
-["k6","Vilka bergsmassiv är exempel på horstar?","Schwarzwald och Vogeserna",["Himalaya och Alperna","Appalacherna och Uralbergen","Anderna och Klippiga bergen"],"Schwarzwald och Vogeserna, som ramar in Rhendalen i Centraleuropa, är horstar.","Boken s. 69"],
-["k6","Vad är San Andreas-förkastningen ett exempel på?","Plattor som rör sig i sidled",["Plattor som divergerar","En hetfläck","En ung veckbergskedja"],"Vid San Andreas-förkastningen i Kalifornien rör sig plattorna i sidled. Den har orsakat flera stora jordbävningar, bl.a. i San Francisco 1906.","Boken s. 68"],
-["k6","Vilken stad förstördes av en jordbävning vid San Andreas-förkastningen år 1906?","San Francisco",["Pompeji","Helsingfors","Los Angeles"],"Den kändaste jordbävningen vid San Andreas-förkastningen förstörde San Francisco år 1906.","Boken s. 68"],
-["k6","Hur uppstår en jordbävning?","Plattorna fastnar i varandra, spänningar byggs upp tills berggrunden spricker och energi frigörs",["Vulkanaska regnar ner","Tidvattnet blir för högt","Vinden blåser för hårt"],"När plattorna fastnar växer spänningarna tills berggrunden spricker. Plattorna lossnar, energi frigörs och det blir plötsliga skalv.","Boken s. 68, 70 + häftet"],
-["k6","Var sker de flesta jordbävningar?","Vid plattgränser, där plattorna möts, kolliderar eller rör sig i sidled",["Mitt i plattorna","Bara under haven","Bara vid polerna"],"De flesta jordbävningar sker där två litosfärplattor möts och kolliderar eller rör sig i sidled.","Boken s. 70 + häftet"],
-["k6","Vad kallas punkten inne i jordskorpan där jordbävningen startar?","Fokus (hypocentrum)",["Epicentrum","Krater","Magmakammare"],"Punkten inne i jordskorpan där jordbävningen startar kallas fokus eller hypocentrum.","Häftet (jordbävningar)"],
-["k6","Vad kallas punkten på jordytan rakt ovanför fokus?","Epicentrum",["Hypocentrum","Zenit","Krater"],"Punkten på jordytan rakt ovanför fokus kallas epicentrum.","Häftet (jordbävningar)"],
-["k6","Hur sprider sig energin från en jordbävning?","Som seismiska vågor",["Som lava","Som ljusstrålning","Som vind"],"Energin som frigörs i jordskorpan sprider sig som seismiska vågor.","Häftet (jordbävningar)"],
-["k6","I vad anges en jordbävnings styrka?","Magnitud",["Grader Celsius","Meter över havet","Kilometer i timmen"],"Styrkan anges i magnituder och mäts med Richterskalan.","Boken s. 70 + häftet"],
-["k6","Vad innebär en ökning med en magnitud?","Att jordbävningen blivit tio gånger starkare",["Att den blivit dubbelt så stark","Att den varat en timme längre","Att den blivit en meter djupare"],"En ökning på en magnitud innebär att jordbävningens styrka har blivit tio gånger större.","Boken s. 70"],
-["k6","Var uppmättes världens starkaste jordbävning?","I Chile år 1960 (magnitud 9,5)",["I Haiti år 2010","I San Francisco år 1906","I Japan år 2004"],"Världens starkaste jordbävning hade magnituden 9,5 och uppmättes i Chile år 1960.","Boken s. 70"],
-["k6","Hur kan man förbereda sig för jordbävningar i storstäder?","Bygga hus och vägar så hållbara och elastiska som möjligt",["Bygga så höga hus som möjligt","Flytta alla till öar","Bygga bara i glas"],"I storstäder förbereder man sig genom att bygga hus och vägar så hållbara och elastiska som möjligt. Geofysiker varnar invånarna.","Boken s. 70 + häftet"],
-["k6","Var skedde en av de mest förödande jordbävningarna år 2010?","Haiti",["Chile","Japan","Island"],"Enligt instuderingsfrågorna och dina svar: Haiti år 2010.","Häftet (instuderingsfrågor kap 6)"],
-["k6","Hur skapas en tsunami?","En jordbävning under havet sätter vattenmassorna i rörelse",["En stark storm över havet","Tidvattnet blir extra högt","Ett isberg smälter"],"En tsunami beror på att en jordbävning under havet sätter vattenmassorna ovanför jordbävningens centrum i rörelse.","Boken s. 70 + häftet"],
-["k6","Vad är ett säkert tecken på en annalkande tsunami?","Att vattennivån sjunker",["Att det börjar regna","Att vinden vänder","Att fåglarna sjunger"],"Ett säkert tecken på en annalkande tsunami är att vattennivån vid stranden sjunker.","Boken s. 70"],
-["k6","Hur ser en tsunami ut ute på öppna havet?","Snabba, låga och nästan osynliga vågor",["Jättehöga vågor på flera hundra meter","Stilla vatten utan vågor","En virvel i vattnet"],"På havet färdas tsunamin som snabba, låga och nästan osynliga vågor. Vid kusten reser den sig till en tiotals meter hög flodvåg.","Boken s. 70"],
-["k6","Var orsakade tsunamin år 2004 enorm förödelse?","I Sydostasien, efter en jordbävning i Indiska oceanen",["I Chile, efter en jordbävning i Stilla havet","På Island, efter ett vulkanutbrott","I Kalifornien, vid San Andreas"],"Tsunamin 2004 berodde på en underhavsjordbävning i Indiska oceanen. Den krävde mer än 200 000 människoliv.","Boken s. 74"],
-["k6","Vad är skillnaden mellan magma och lava?","Magma är smält sten inne i jorden, lava är när magman kommer upp till jordytan",["Lava är smält sten inne i jorden, magma kommer ut ur vulkanen","Det är samma sak","Magma är aska, lava är gas"],"Smält stenmaterial kallas magma. När magman kommer upp till jordytan kallar vi den lava.","Boken s. 72 + häftet"],
-["k6","Vad kallas öppningen där en vulkan får utbrott?","Krater",["Epicentrum","Magmakammare","Gejser"],"Utbrottsöppningen kallas krater.","Boken s. 73 + häftet"],
-["k6","Vad finns inuti en vulkan och innehåller stora mängder gaser?","En magmakammare",["En gejser","Ett epicentrum","En djuphavsgrav"],"Inuti vulkanen finns en magmakammare. Magma innehåller stora mängder gaser. När trycket ökar spricker berget och magma och gaser väller ut.","Boken s. 73"],
-["k6","Vad är typiskt för stratovulkaner?","De består av flera lager lava och aska och har ofta explosionsartade utbrott",["De är flacka och breda med lugna utbrott","De sprutar hett vatten","De finns bara under havet"],"Stratovulkaner består av flera lager lava och aska på varandra. Utbrotten är ofta explosionsartade, t.ex. Stromboli.","Boken s. 72 + häftet"],
-["k6","Vad är typiskt för sköldvulkaner?","De är flacka och breda och utbrotten är oftast lugna",["De är spetsiga med explosionsartade utbrott","De består av is","De sprutar vatten med jämna mellanrum"],"Sköldvulkaner är flacka och breda. Utbrotten är lugna och lavan sprider sig över ett stort område, t.ex. Mauna Loa på Hawaii.","Boken s. 72 + häftet"],
-["k6","Vilken är världens största aktiva vulkan?","Mauna Loa på Hawaii",["Etna på Sicilien","Vesuvius i Italien","Fuji i Japan"],"Mauna Loa på Hawaii är världens största aktiva vulkan. Det är en sköldvulkan.","Boken s. 72"],
-["k6","Vilken vulkan ödelade staden Pompeji år 79?","Vesuvius",["Etna","Stromboli","Mauna Loa"],"Vesuvius ödelade staden Pompeji år 79 i ett explosionsartat utbrott.","Boken s. 72"],
-["k6","Var ligger de flesta av jordens vulkaner?","Vid litosfärplattornas gränser",["Mitt i plattorna","Vid polerna","I öknar"],"Största delen av jordens vulkaner ligger vid litosfärplattornas gränser, men det finns också vulkaner i plattornas inre delar.","Boken s. 72"],
-["k6","Vilket av följande kan vara farligt vid ett vulkanutbrott?","Aska, brännheta gaser och lava (och lerskred)",["Tidvatten","Norrsken","Midnattssol"],"Vid utbrott frigörs aska och brännheta gaser. Lavaströmmar förstör allt i sin väg och häftiga regn kan blanda sig med askan och bilda farliga lerskred.","Boken s. 72–73 + häftet"],
-["k6","Hur kan farliga lerskred bildas vid vulkanutbrott?","Häftiga regn blandas med askan och forsar ner längs sluttningarna",["Snö smälter på Island","Lavan blir till lera","Tidvattnet stiger"],"I samband med vulkanutbrott förekommer ofta häftiga regn. Vattnet blandas med askan och bildar farliga lerskred.","Boken s. 72–73"],
-["k6","Varför bor många människor nära vulkaner trots riskerna?","Vulkanaskan blir med tiden bördig odlingsmark",["Där är det alltid svalt","Där finns inga jordbävningar","Där är det billigt att bygga höga hus"],"Omgivande dalar är ofta tätt befolkade, eftersom vulkanaska efter ett tag blir till bördig odlingsmark.","Boken s. 73"],
-["k6","Vad kan människor göra mot ett vulkanutbrott?","Styra lavan med vattenvallar och jordvallar och förutspå utbrott med satelliter",["Förhindra utbrottet helt","Stänga kratern med betong","Inget alls, man kan aldrig förutspå något"],"Vi kan varken förhindra eller avbryta vulkanutbrott. Däremot kan vi styra lavan med vatten- och jordvallar och ibland förutspå utbrott med satelliter och apparater.","Boken s. 73"],
-["k6","Vad händer med lavan när den svalnar?","Den stelnar till porös lavasten",["Den blir till vatten","Den förvandlas till järn","Den blir till aska"],"Så småningom svalnar den rinnande lavan och stelnar till porös lavasten.","Boken s. 73"],
-["k6","Vad är en gejser?","En het källa som med jämna mellanrum sprutar ut hett vatten och ånga",["En sorts vulkan av is","En jordbävning under havet","En djuphavsgrav"],"Gejsrar uppkommer i vulkaniska områden där det finns sprickor i jordskorpan.","Boken s. 72"],
-["k6","Hur drar man nytta av varma gejsrar på Island?","Man värmer till exempel upp hus och har utomhusbassänger",["Man gör elektricitet av lavan","Man kyler mat i dem","Man använder dem som dricksvatten"],"Invånarna drar nytta av gejsrarnas varma vatten och värmer upp hus med det. På Island leds vattnet också till utomhusbassänger.","Boken s. 72 + häftet"],
-["k6","Vad heter Europas största gejser?","Strokkur på Island",["Old Faithful i USA","Etna på Sicilien","Teide på Teneriffa"],"Isländska Strokkur sprutar ut vatten med 4–8 minuters mellanrum i en upp till 20 m hög fontän.","Boken s. 72, 75"],
-["k6","Var finns gejsern Old Faithful?","I nationalparken Yellowstone i USA",["På Island","På Hawaii","I Japan"],"Yellowstone i USA är känd för sina gejsrar och varma källor. Old Faithful sprutar vatten upp till 50 m höjd.","Boken s. 74"],
-["k6","Vad är eldringen i Stilla havet?","Världens största vulkankluster, ett hästskoformat område runt Stilla havet",["En ring av korallöar","En havsström","En tidszon"],"I det hästskoformade området ligger 75 % av världens vulkaner och här sker 90 % av världens jordbävningar.","Boken s. 74"],
-["k6","Hur stor andel av världens jordbävningar sker i eldringen i Stilla havet?","90 %",["75 %","50 %","10 %"],"I eldringen ligger 75 % av världens vulkaner och där sker 90 % av världens jordbävningar.","Boken s. 74"],
-["k6","Vad heter världens djupaste djuphavsgrav?","Marianergraven",["Atlantiska centralryggen","San Andreas-graven","Rhendalen"],"Marianergraven är världens djupaste djuphavsgrav. Den lägsta punkten ligger omkring 11 km under havsytan.","Boken s. 74 + häftet"],
-["k6","Hur har Marianergraven bildats?","Stillahavsplattan har skjutits in under Filippinska plattan",["Två plattor har glidit isär","En asteroid slog ner","Is har skurit ut den"],"Marianergraven har uppkommit till följd av att Stillahavsplattan skjutits in under Filippinska plattan.","Boken s. 74 + häftet"],
-["k6","Hur har Hawaiiöarna uppkommit?","Stillahavsplattan har rört sig över en hetfläck där magma väller upp ur manteln",["Två plattor kolliderade","De är rester av Pangea","De bildades av korallrev"],"Vid hetfläcken bildas en vulkan. Huvudön Hawaii består av fem vulkaner.","Boken s. 74"],
-["k6","Vilket berg är världens högsta mätt från havsbotten?","Mauna Kea på Hawaii",["Mount Everest","Fuji","Mont Blanc"],"Mauna Kea är, mätt från havsbotten, världens högsta berg (över 10 000 m).","Boken s. 74"],
-["k6","Vilken vulkan på Hawaii har haft utbrott oavbrutet sedan 1983?","Kilauea",["Mauna Kea","Fuji","Teide"],"Kilauea är en av världens mest aktiva vulkaner och har haft utbrott oavbrutet sedan 1983.","Boken s. 74"],
-["k6","Vad är Fuji?","Japans högsta berg, en symmetrisk stratovulkan",["Världens största sköldvulkan","Europas största gejser","En djuphavsgrav"],"Fuji är Japans högsta berg (3 776 m), en symmetrisk stratovulkan och ett populärt utflyktsmål.","Boken s. 74"],
-["k6","Vilken är Europas högsta bergskedja?","Alperna",["Uralbergen","Pyrenéerna","Skanderna"],"Alperna är Europas högsta bergskedja. Den har uppkommit då två kontinentalplattor kolliderat. Högsta toppen är Mont Blanc.","Boken s. 75"],
-["k6","Vilken är världens högsta bergskedja?","Himalaya",["Anderna","Alperna","Atlantiska centralryggen"],"Himalaya är världens högsta bergskedja med Mount Everest som högsta topp. Den stiger fortfarande 2–5 cm per århundrade.","Boken s. 75"],
-["k6","Hur mycket stiger Himalaya fortfarande?","2–5 cm per århundrade",["2–5 m per år","2–5 km per år","Inte alls"],"Än i dag stiger Himalaya med 2–5 cm per århundrade.","Boken s. 75"],
-["k6","Var löper Anderna?","Längs Sydamerikas västkust",["Längs Afrikas östkust","Genom mitten av Atlanten","Genom Ryssland"],"Den över 7 000 km långa bergskedjan Anderna löper längs Sydamerikas västkust.","Boken s. 75"],
-["k6","Vad är Teide?","Spaniens högsta berg och en vulkan på Teneriffa",["Europas största gejser","Den högsta toppen i Alperna","En vulkan på Hawaii"],"Teide på Teneriffa, en av Kanarieöarna, är Spaniens högsta berg och den tredje högsta vulkanen i världen. Senaste utbrottet var 1909.","Boken s. 75"],
-["k6","Var ligger vulkanen Etna?","På Sicilien i Italien",["På Island","På Hawaii","I Japan"],"Etna (3 350 m) på Sicilien är en av världens mest aktiva vulkaner.","Boken s. 73"],
-["k6","Vad är skillnaden mellan att divergera och att kollidera?","Divergera = plattorna rör sig från varandra och ny havsbotten bildas. Kollidera = plattorna krockar och veckbergskedjor bildas",["Divergera = plattorna krockar. Kollidera = plattorna glider isär","Det är samma sak","Divergera = jordbävning. Kollidera = vulkan"],"Om plattorna divergerar bildas ny havsbotten. Om de kolliderar bildas veckbergskedjor (eller djuphavsgravar).","Häftet (instuderingsfrågor kap 6)"],
-["k6","Vilken platta ligger Indien på?","Indiska plattan",["Eurasiska plattan","Afrikanska plattan","Australiska plattan"],"På plattkartan i häftet är nummer 6 Indiska plattan.","Häftet (litosfärplattor)"],
-["k6","Vilken platta ligger väster om Sydamerika, i Stilla havet?","Nazcaplattan",["Juan de Fuca-plattan","Karibiska plattan","Afrikanska plattan"],"På plattkartan i häftet är nummer 8 Nazcaplattan, väster om Sydamerika.","Häftet (litosfärplattor)"],
-["k6","Vilken liten platta ligger utanför Nordamerikas västkust?","Juan de Fuca-plattan",["Nazcaplattan","Filippinska plattan","Arabiska plattan"],"Juan de Fuca-plattan (nr 10 på plattkartan i häftet) ligger utanför Nordamerikas nordvästra kust.","Häftet + boken s. 74"],
-["k6","Vilken är den största plattan, som täcker större delen av Stilla havet?","Stillahavsplattan",["Eurasiska plattan","Antarktiska plattan","Nordamerikanska plattan"],"Stillahavsplattan (nr 2 på plattkartan) täcker större delen av Stilla havet.","Häftet + boken s. 74"],
-["k6","Vad händer i en spridningszon?","Magma tränger upp och bildar ny havsbotten, och det kan bli vulkaner och jordbävningar",["Berggrunden veckar sig till höga berg","Plattorna glider förbi varandra i sidled","Ingenting händer"],"I spridningszoner rör sig plattorna från varandra (divergerar). Magma tränger upp och ny havsbotten bildas.","Häftet (kontinentaldrift)"],
-];
+  <header>
+    <div class="eyebrow">Samhällslära åk 9 · I tiden 9, s. 31–46</div>
+    <h1>Samhällsprovet: rättigheter och välfärd</h1>
+    <p class="lead">Kapitel 4 Brott mot mänskliga rättigheter och kapitel 5 En välfärdsstat, plus anteckningarna i häftet och arbetsfrågorna 1–39.</p>
+  </header>
 
-// Begreppskort: [kapitel, begrepp, förklaring]
-const CARDS = [
-["k1","Karta","En förenklad (avskalad) och förminskad bild av en plats eller ett område."],
-["k1","Atlas","En bok med en samling kartor."],
-["k1","Skala","Anger i vilken grad kartan är förminskad i förhållande till verkligheten. Anges som talförhållande (1:10 000) eller med skalstock."],
-["k1","Skalstock","Visar direkt i vilken proportion avstånden avbildats. Sträckan blir rätt även om kartan förstoras eller förminskas."],
-["k1","Karttecken","Linjer, punkter eller figurer som visar vad som finns på kartan."],
-["k1","Teckenförklaring","Förklarar vad karttecknen, figurerna och färgerna betyder."],
-["k1","Geodata","Geografisk information: regional och platsbunden information som kan visas med kartor."],
-["k1","Terrängkarta (referenskarta)","Karta för att röra sig i naturen. Grönt betyder lågland eller geografisk depression."],
-["k1","Temakarta","Karta som visar ett tema, t.ex. folktätheten i Europa."],
-["k1","Typer av kartor","Topografiska kartor, orienteringskartor, sjökort, vägkartor/bilatlas, tematiska kartor, politiska kartor, befolkningskartor, väderkartor."],
-["k1","Kartprojektion","Ett sätt att avbilda det runda jordklotet på en plan yta. Förvränger ytor, avstånd eller vinklar."],
-["k1","Jordglob","Det enda sättet att avbilda jorden där ytor, avstånd och vinklar är korrekta."],
-["k1","Världsdelar (7)","Europa, Asien, Afrika, Nordamerika, Sydamerika, Australien och Oceanien, Antarktis."],
-["k1","De fem stora haven","Stilla havet (störst), Atlanten, Indiska oceanen, Antarktiska oceanen, Ishavet (minst)."],
-["k1","Eurasien","Kontinenten som Europa och Asien bildar tillsammans. Den vi bor på."],
-["k1","71 %","Så stor del av jordklotets yta består av vatten."],
-["k1","Gradnät (koordinatsystem)","Används för att ange positionen för en plats med breddgrader och längdgrader."],
-["k1","Breddgrad (latitud)","Linjer i öst–västlig riktning. Anger position norr eller söder om ekvatorn (0°)."],
-["k1","Längdgrad (longitud)","Linjer i nord–sydlig riktning. Anger position öster eller väster om nollmeridianen (0°)."],
-["k1","Ekvatorn","Breddgrad 0. Skiljer norra och södra halvklotet. Den längsta breddgraden."],
-["k1","Nollmeridianen","Längdgrad 0. Går genom Greenwich i London. Skiljer västra och östra halvklotet. Utgångspunkt för längdgrader och tidszoner."],
-["k1","Koordinater","Skärningspunkten mellan en plats breddgrad och längdgrad, t.ex. Helsingfors 60°N, 24°E."],
-["k1","Lågland","Områden som ligger lägre än 200 m över havet."],
-["k1","Högland","Områden högre än 200 m över havet (eller berg)."],
-["k1","Geografisk depression","Landområde som ligger under havsytans nivå."],
-["k1","Väderstreck","N norr, NE nordost, E öster, SE sydost, S söder, SW sydväst, W väster, NW nordväst."],
-["k1","1:10 000","1 cm på kartan = 10 000 cm = 100 m i verkligheten."],
-["k2","Dygn","Den tid det tar för jorden att snurra ett varv kring sin egen axel: 23 h 56 min ≈ 24 h. Orsakar natt och dag."],
-["k2","Månad","Den tid det tar för månen att snurra ett varv kring jorden: ca 29 dygn (29 dygn 12 h 44 min)."],
-["k2","År","Den tid det tar för jorden att snurra ett varv runt solen: ca 365 dygn och 6 timmar."],
-["k2","Skottdag / skottår","29.2 läggs till vart fjärde år. Ett skottår har 366 dygn."],
-["k2","Motsols","Jorden snurrar österut (motsols). Därför stiger solen i öst och går ner i väst."],
-["k2","Årstider","Beror på att jordaxeln lutar, så att norra och södra halvklotet turvis lutar mot solen."],
-["k2","Sommarsolstånd","20, 21 eller 22.6. Solen lyser vinkelrätt mot Kräftans vändkrets. Längsta dagen på norra halvklotet."],
-["k2","Vintersolstånd","21 eller 22.12. Solen lyser vinkelrätt mot Stenbockens vändkrets. Kortaste dagen på norra halvklotet."],
-["k2","Vårdagjämning","20 eller 21.3. Solen lyser vinkelrätt mot ekvatorn. Dag och natt lika långa."],
-["k2","Höstdagjämning","22 eller 23.9. Solen lyser vinkelrätt mot ekvatorn. Dag och natt lika långa."],
-["k2","Midnattssol","Solen går inte ner under horisonten, den är uppe dygnet runt."],
-["k2","Polarnatt / midvintermörker","Solen stiger inte över horisonten på hela dygnet."],
-["k2","Nordkalotten","Området norr om norra polcirkeln."],
-["k2","Norra polcirkeln","66,5°N. Norr om den går solen inte ner på sommaren och inte upp på vintern."],
-["k2","Södra polcirkeln","66,5°S. Söder om den är det midnattssol i december och polarnatt i juni."],
-["k2","Kräftans vändkrets","23,5°N. Nordligaste platsen där solen kan stå i zenit."],
-["k2","Stenbockens vändkrets","23,5°S. Sydligaste platsen där solen kan stå i zenit."],
-["k2","Zenit","Solen lyser vinkelrätt rakt uppifrån. Skuggan finns bara under fötterna."],
-["k2","Belysningszoner","Tropikerna, mellanbredderna och polarkalotterna. Avgränsas av vändkretsarna och polcirklarna."],
-["k2","Norrsken","Uppkommer när partiklar från solen krockar mot atmosfären. Vanligast nära polerna p.g.a. magnetfältet."],
-["k2","Tidszoner","Jorden har 24 tidszoner. Österut: klockan framåt. Västerut: klockan bakåt."],
-["k2","UTC","Universell tid, tiden vid nollmeridianen. Förr kallad GMT. Finland ligger i UTC +2."],
-["k2","Datumgränsen","Följer 180-gradersmeridianen genom Stilla havet."],
-["k2","Solsystemet","Solen och himlakropparna som kretsar kring den: planeter, dvärgplaneter, asteroider, meteoroider och kometer."],
-["k2","Stenplaneter","Merkurius, Venus, Jorden, Mars. Består av smulten och fast sten."],
-["k2","Gasplaneter","Jupiter, Saturnus, Uranus, Neptunus. Består huvudsakligen av gaser och vätskor."],
-["k2","Meteorit","En meteor (sten från rymden) som når ända ner till jordytan."],
-["k2","Komet","Himlakropp av is, snö och stendamm. Får en svans nära solen."],
-["k2","Galax","Ett stjärnsystem. Vår galax heter Vintergatan."],
-["k2","Tidvatten","Orsakas av månens dragningskraft. Flod (högvatten) och ebb, med ca 6 timmars mellanrum."],
-["k2","Växthuseffekten","Växthusgaser (vattenånga, koldioxid, metan) håller kvar en del av värmen. Utan den: −18 °C i stället för +15 °C."],
-["k2","Förstärkt växthuseffekt","Vi släpper ut koldioxid från fossila bränslen (olja, bensin). Växthusgaserna ökar och medeltemperaturen stiger."],
-["k2","Ozonlagret","Skyddar oss mot skadlig UV-strålning."],
-["k2","Atmosfären","Det gashölje som omger jorden."],
-["k2","Biosfären","Alla ekosystem och levande organismer på jordklotet."],
-["k2","Litosfären","Jordklotets fasta ytskikt."],
-["k2","Hydrosfären","Allt vatten: i atmosfären, hav, sjöar, floder, glaciärer, jordmånen och berggrunden."],
-["k6","Jordskorpan","Översta lagret av litosfären. Ca 8 km under havsbotten, upp till 70 km under bergskedjor."],
-["k6","Manteln","Lagret under jordskorpan. Merparten fast, delvis flytande under litosfären. Flera tusen grader."],
-["k6","Kärnan","Flytande yttre kärna och fast inre kärna (högt tryck). Huvudsakligen järn."],
-["k6","Litosfärplattor","Litosfären är uppdelad i sju stora och flera små plattor som flyter på manteln."],
-["k6","Kontinentaldrift","Strömmar i manteln får plattorna att röra sig, ca 1–10 cm per år."],
-["k6","Pangea","Den senaste superkontinenten. Bildades för ca 300 miljoner år sedan."],
-["k6","Spridningszon","Plattorna rör sig från varandra (divergerar). Magma tränger upp och ny havsbotten bildas."],
-["k6","Kollisionszon","Plattorna rör sig mot varandra. Veckbergskedjor eller djuphavsgravar bildas."],
-["k6","Sidledsrörelse","Plattorna glider förbi varandra, t.ex. San Andreas-förkastningen. Orsakar jordbävningar."],
-["k6","Mittoceanisk rygg","Där plattor fjärmar sig från varandra under havet. Ny oceanbotten bildas, t.ex. Atlantiska centralryggen."],
-["k6","Atlantiska centralryggen","Ca 16 000 km, världens längsta sammanhängande bergskedja. Når över havsytan bara på Island."],
-["k6","Djuphavsgrav","Bildas när en oceanbottenplatta skjuts in under en annan platta. Djupast: Marianergraven, ca 11 km."],
-["k6","Unga veckbergskedjor","Himalaya, Anderna, Alperna. 50–70 miljoner år. Höga, branta, spetsiga toppar."],
-["k6","Gamla veckbergskedjor","Appalacherna, Uralbergen. Flera hundra miljoner år. Lägre och flackare, nedslitna av vatten, is och vind."],
-["k6","Horst","Bergsmassiv som uppkommit efter plötsliga, vertikala rörelser i jordskorpan, t.ex. Schwarzwald och Vogeserna."],
-["k6","Jordbävning","Plattor fastnar, spänningar byggs upp, berggrunden spricker och energi frigörs som seismiska vågor."],
-["k6","Fokus (hypocentrum)","Punkten inne i jordskorpan där jordbävningen startar."],
-["k6","Epicentrum","Punkten på jordytan rakt ovanför fokus."],
-["k6","Magnitud","Mått på jordbävningens styrka (Richterskalan). +1 magnitud = 10 gånger starkare. Starkast: 9,5 i Chile 1960."],
-["k6","Tsunami","Flodvåg som skapas när en jordbävning under havet sätter vattnet i rörelse. Tecken: vattnet sjunker vid stranden."],
-["k6","Magma","Smält stenmaterial inne i jorden."],
-["k6","Lava","Magma som har kommit upp till jordytan."],
-["k6","Krater","Vulkanens utbrottsöppning."],
-["k6","Magmakammare","Utrymmet inuti vulkanen där magman finns."],
-["k6","Stratovulkan","Lager av lava och aska. Ofta explosionsartade utbrott. T.ex. Stromboli, Fuji."],
-["k6","Sköldvulkan","Flack och bred. Lugna utbrott, lavan sprids över stort område. T.ex. Mauna Loa."],
-["k6","Gejser","Het källa som med jämna mellanrum sprutar hett vatten och ånga. T.ex. Strokkur (Island), Old Faithful (USA)."],
-["k6","Hetfläck","Plats där magma väller upp ur manteln. Hawaiiöarna har bildats över en hetfläck."],
-["k6","Eldringen i Stilla havet","Hästskoformat område med 75 % av världens vulkaner och 90 % av jordbävningarna."],
-];
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-quiz" aria-selected="true" data-tab="quiz">Quiz</button>
+    <button role="tab" id="tab-aq" aria-selected="false" data-tab="aq">Arbetsfrågor 1–39</button>
+    <button role="tab" id="tab-terms" aria-selected="false" data-tab="terms">Begrepp</button>
+  </nav>
 
-// Skrivsvar: [kapitel, fråga, [godkända svar], förklaring]
-const WRITE = [
-["k1","Vad kallas en bok med en samling kartor?",["atlas","en atlas"],"En atlas är en bok med en samling kartor."],
-["k1","Vad kallas det som anger i vilken grad kartan är förminskad?",["skala","skalan","kartans skala"],"Skalan anger i vilken grad kartan är förminskad i förhållande till verkligheten."],
-["k1","Vad kallas det som förklarar vad karttecknen betyder?",["teckenförklaring","teckenförklaringen"],"Teckenförklaringen förklarar vad karttecknen betyder."],
-["k1","Hur många procent av jordens yta är vatten? (bara siffran)",["71","71%","71 %","71 procent"],"71 % av jordklotets yta består av vatten."],
-["k1","Vad heter världens största ocean?",["stilla havet","stillahavet","stilla oceanen"],"Stilla havet sträcker sig över mer än en tredjedel av jordytan."],
-["k1","Vad heter kontinenten som Europa och Asien bildar tillsammans?",["eurasien"],"Europa och Asien utgör tillsammans kontinenten Eurasien."],
-["k1","Hur många världsdelar finns det? (siffra eller ord)",["7","sju"],"Sju: Europa, Asien, Afrika, Nordamerika, Sydamerika, Australien och Oceanien, Antarktis."],
-["k1","Vilken är den största världsdelen?",["asien"],"Asien, 44,6 milj. km²."],
-["k1","Vad heter breddgraden 0°?",["ekvatorn","ekvator"],"Ekvatorn är breddgrad 0 och skiljer norra och södra halvklotet."],
-["k1","Vad heter längdgraden 0°?",["nollmeridianen","0-meridianen","noll meridianen","greenwichmeridianen"],"Nollmeridianen går genom Greenwich i London."],
-["k1","Genom vilken plats i London går nollmeridianen?",["greenwich","greenwich observatoriet","observatoriet i greenwich"],"Nollmeridianen går genom observatoriet i Greenwich."],
-["k1","Vad kallas landområden som ligger under havsytans nivå?",["geografiska depressioner","geografisk depression","depression","depressioner"],"Geografiska depressioner ligger under havsytans nivå."],
-["k1","Vad kallas områden lägre än 200 m över havet?",["lågland"],"Lågland ligger lägre än 200 m över havet."],
-["k1","Skalan är 1:10 000. Hur många meter i verkligheten är 1 cm på kartan? (bara siffran)",["100","100 m","100m","100 meter"],"1 cm = 10 000 cm = 100 m."],
-["k1","Skalan är 1:40 000. Hur många meter i verkligheten är 1 cm på kartan? (bara siffran)",["400","400 m","400m","400 meter"],"1 cm = 40 000 cm = 400 m."],
-["k1","Vilken stad har koordinaterna 60°N, 24°E?",["helsingfors","helsinki"],"Helsingfors ligger på 60°N, 24°E."],
-["k1","Vad heter ön som New York ligger på?",["manhattan"],"New York ligger på Manhattan."],
-["k1","I vilket land utvecklades geografin (under antiken)?",["grekland","antikens grekland"],"Geografin utvecklades i antikens Grekland."],
-["k1","Vad heter väderstrecket mellan söder och väster på svenska?",["sydväst","sydvast"],"Sydväst (SW, southwest)."],
-["k1","Vad heter nordost på engelska?",["northeast","north east","north-east"],"Nordost = northeast (NE)."],
-["k2","Vad kallas tiden det tar för jorden att snurra ett varv kring sin egen axel?",["dygn","ett dygn"],"Ett dygn, ca 24 timmar."],
-["k2","Hur många dygn har ett skottår? (siffra)",["366"],"Ett skottår har 366 dygn."],
-["k2","Åt vilket håll snurrar jorden runt sin egen axel? (medsols/motsols)",["motsols","österut","mot sols"],"Jorden snurrar österut, motsols."],
-["k2","Vad kallas det när solen är uppe dygnet runt?",["midnattssol","midnattsol","midnattssolen"],"Midnattssol: solen går inte ner under horisonten."],
-["k2","Vad kallas det när solen inte stiger över horisonten på hela dygnet? (ett av två ord)",["polarnatt","midvintermörker","polarnatten"],"Polarnatt eller midvintermörker."],
-["k2","Vad kallas området norr om norra polcirkeln?",["nordkalotten"],"Nordkalotten."],
-["k2","Vad heter breddgraden 23,5°N?",["kräftans vändkrets","kraftans vandkrets"],"Kräftans vändkrets, nordligaste platsen där solen kan stå i zenit."],
-["k2","Vad heter breddgraden 23,5°S?",["stenbockens vändkrets"],"Stenbockens vändkrets, sydligaste platsen där solen kan stå i zenit."],
-["k2","På vilken breddgrad ligger polcirklarna? (bara siffran)",["66,5","66.5","66,5°","66.5°"],"Polcirklarna ligger på 66,5°N och 66,5°S."],
-["k2","Vad kallas det när solen lyser vinkelrätt rakt uppifrån?",["zenit","i zenit"],"Zenit. Skuggan hamnar bara under fötterna."],
-["k2","Hur många tidszoner finns det på jorden?",["24","tjugofyra"],"24 tidszoner."],
-["k2","Vilken tidszon ligger Finland i? (skriv t.ex. UTC+5)",["utc+2","utc +2","utc 2","+2"],"Finland ligger i UTC +2."],
-["k2","Vad heter vår galax?",["vintergatan"],"Vintergatan."],
-["k2","Vad kallas en sten från rymden som når ända ner till jordytan?",["meteorit","en meteorit"],"En meteorit."],
-["k2","Vad orsakar tidvattnet? (månens …)",["dragningskraft","månens dragningskraft","gravitation","månens gravitation"],"Månens dragningskraft."],
-["k2","Vilken sfär är gashöljet runt jorden?",["atmosfären","atmosfär"],"Atmosfären."],
-["k2","Vilken sfär omfattar allt vatten på jorden?",["hydrosfären","hydrosfär"],"Hydrosfären."],
-["k2","Vilken sfär omfattar allt levande på jorden?",["biosfären","biosfär"],"Biosfären."],
-["k2","Vilken sfär är jordklotets fasta ytskikt?",["litosfären","litosfär"],"Litosfären."],
-["k2","Vad skulle medeltemperaturen vara utan växthuseffekten? (t.ex. -5)",["-18","−18","-18 °c","-18°c","minus 18","−18 °c","-18c"],"−18 °C i stället för +15 °C."],
-["k2","Vilket lager i atmosfären skyddar mot UV-strålning?",["ozonlagret","ozon","ozonskiktet"],"Ozonlagret."],
-["k6","För hur många miljarder år sedan uppstod jorden? (siffra)",["4,5","4.5","4,5 miljarder"],"Ca 4,5 miljarder år sedan."],
-["k6","Vilket grundämne består jordens kärna huvudsakligen av?",["järn","jarn"],"Järn."],
-["k6","Vad heter det lager som ligger mellan jordskorpan och kärnan?",["manteln","mantel","mantelen"],"Manteln."],
-["k6","Vad hette superkontinenten som bildades för ca 300 miljoner år sedan?",["pangea","pangaea"],"Pangea."],
-["k6","Vad kallas smält sten inne i jorden?",["magma"],"Magma. När den kommer upp till ytan kallas den lava."],
-["k6","Vad kallas magma som har kommit upp till jordytan?",["lava"],"Lava."],
-["k6","Vad kallas en vulkans utbrottsöppning?",["krater","kratern"],"Krater."],
-["k6","Vad kallas punkten på jordytan rakt ovanför en jordbävnings fokus?",["epicentrum"],"Epicentrum."],
-["k6","Vad kallas punkten inne i jordskorpan där en jordbävning startar? (ett av två ord)",["fokus","hypocentrum"],"Fokus eller hypocentrum."],
-["k6","I vad anges en jordbävnings styrka?",["magnitud","magnituder","richterskalan"],"Magnitud (mäts med Richterskalan)."],
-["k6","Vad kallas en flodvåg som skapas av en jordbävning under havet?",["tsunami","en tsunami"],"Tsunami."],
-["k6","Vad heter världens djupaste djuphavsgrav?",["marianergraven","marianergrav","marianergraven"],"Marianergraven, ca 11 km djup."],
-["k6","Vad heter världens längsta sammanhängande bergskedja?",["atlantiska centralryggen","mittatlantiska ryggen"],"Atlantiska centralryggen, ca 16 000 km."],
-["k6","Vad heter världens högsta bergskedja?",["himalaya"],"Himalaya."],
-["k6","Vad heter Europas högsta bergskedja?",["alperna"],"Alperna, med Mont Blanc som högsta topp."],
-["k6","Vilket land (ö) ligger mitt på Atlantiska centralryggen?",["island"],"Island, där ryggen når ovanför havsytan."],
-["k6","Vad heter förkastningen i Kalifornien där plattorna rör sig i sidled?",["san andreas","san andreas-förkastningen","san andreasförkastningen","san andreas förkastningen"],"San Andreas-förkastningen."],
-["k6","Vad kallas en het källa som sprutar hett vatten och ånga med jämna mellanrum?",["gejser","en gejser","geysir","gejsern"],"En gejser, t.ex. Strokkur på Island."],
-["k6","Vilken vulkan ödelade Pompeji år 79?",["vesuvius"],"Vesuvius."],
-["k6","Vad kallas en vulkantyp som är flack och bred med lugna utbrott?",["sköldvulkan","skoldvulkan","sköldvulkaner"],"Sköldvulkan, t.ex. Mauna Loa."],
-["k6","Vad kallas en vulkantyp med lager av lava och aska och explosiva utbrott?",["stratovulkan","stratovulkaner"],"Stratovulkan, t.ex. Stromboli och Fuji."],
-["k6","Vad kallas plattzoner där plattorna rör sig från varandra?",["spridningszoner","spridningszon"],"Spridningszoner (plattorna divergerar)."],
-["k6","Vad heter plattan som Finland ligger på?",["eurasiska plattan","eurasiska","eurasiatiska plattan"],"Eurasiska plattan."],
-];
-
-// Repetitionstext per kapitel
-const SUMMARY = {
-k1:{title:"Kartor och gradnät",src:"Boken s. 9–13 + häftet",pts:[
-"En <b>karta</b> är en förenklad och förminskad bild av en plats. En <b>atlas</b> är en bok med kartor.",
-"Alla kartor är <b>generaliseringar</b>: man kan inte rita alla detaljer.",
-"<b>Skala</b> anger hur mycket kartan är förminskad. 1:10 000 betyder att 1 cm = 10 000 cm = 100 m. Skalstocken är rätt även om kartan förstoras.",
-"<b>Karttecken</b> (linjer, punkter, figurer) förklaras i <b>teckenförklaringen</b>. Samma färg kan betyda olika saker: grönt = lågland på terrängkarta, skog på vegetationskarta.",
-"En bra karta har <b>väderstreck, skala, teckenförklaring och rubrik</b>.",
-"Kartor görs med <b>satellitbilder, flygfoton, mätningar i terrängen, statistik och intervjuer</b>. Digitala kartor har mer info och är lätta att uppdatera.",
-"Världskartor kan aldrig vara helt rätt. Bara på en <b>jordglob</b> är ytor, avstånd och vinklar korrekta. <b>Kartprojektioner</b> är kompromisser.",
-"<b>71 %</b> av jorden är vatten. Stilla havet är störst, Ishavet minst. <b>Sju världsdelar</b>. Europa + Asien = <b>Eurasien</b>.",
-"<b>Breddgrader (latitud)</b> går öst–väst, räknas från <b>ekvatorn</b> (0°). <b>Längdgrader (longitud)</b> går nord–syd, räknas från <b>nollmeridianen</b> (0°) genom Greenwich i London.",
-"Koordinater = skärningspunkten. Helsingfors: <b>60°N, 24°E</b>.",
-"<b>Lågland</b> &lt; 200 m ö.h. <b>Högland</b> högre. <b>Geografiska depressioner</b> ligger under havsytan."]},
-k2:{title:"Himlakroppen jorden",src:"Boken s. 16–23 + häftet",pts:[
-"<b>Dygn</b>: jorden ett varv kring sin axel (≈24 h). <b>Månad</b>: månen runt jorden (≈29 dygn). <b>År</b>: jorden runt solen (≈365 dygn 6 h). Skottdag 29.2 vart fjärde år.",
-"Jorden snurrar <b>österut (motsols)</b>, därför stiger solen i öst och går ner i väst.",
-"<b>Årstiderna</b> beror på att jordaxeln lutar. Utan lutning: inga årstider.",
-"<b>Sommarsolstånd</b> 20–22.6 (solen vinkelrätt mot Kräftans vändkrets). <b>Vintersolstånd</b> 21–22.12 (Stenbockens vändkrets). <b>Vår-/höstdagjämning</b> 20–21.3 och 22–23.9: solen vinkelrätt mot ekvatorn, dag = natt.",
-"<b>Midnattssol</b>: solen uppe dygnet runt. <b>Polarnatt/midvintermörker</b>: solen går inte upp. Vid polcirkeln ett dygn, vid polerna ett halvår.",
-"Polcirklarna <b>66,5°</b>, vändkretsarna <b>23,5°</b>. <b>Zenit</b> = solen rakt uppifrån. Nordkalotten = norr om norra polcirkeln.",
-"Belysningszoner: <b>tropikerna</b> (mörkret kommer fort, samma tid året om), <b>mellanbredderna</b> (stor skillnad sommar–vinter), <b>polarkalotterna</b> (midnattssol och polarnatt).",
-"<b>Norrsken</b>: partiklar från solen krockar med atmosfären, vanligast vid polerna p.g.a. magnetfältet.",
-"<b>24 tidszoner</b>. UTC = tiden vid nollmeridianen (förr GMT). Finland <b>UTC+2</b>. Österut: klockan framåt. Västerut: bakåt. Datumgränsen följer 180°-meridianen.",
-"Solsystemet: solen (medelstor stjärna), stenplaneter (Merkurius, Venus, Jorden, Mars) och gasplaneter (Jupiter, Saturnus, Uranus, Neptunus). Jorden är 3:e planeten. Vår galax: <b>Vintergatan</b>.",
-"Meteoroid → brinner i atmosfären = stjärnfall (meteor) → når marken = <b>meteorit</b>. Komet = is, snö, stendamm.",
-"<b>Tidvatten</b> orsakas av månens dragningskraft (ca 6 h mellan flod och ebb). Märks inte i Finland.",
-"<b>Växthuseffekten</b>: vattenånga, koldioxid och metan håller kvar värme. Utan den −18 °C i stället för +15 °C. <b>Förstärkt</b> växthuseffekt: koldioxid från fossila bränslen.",
-"Ozonlagret skyddar mot UV, magnetfältet mot solpartiklar.",
-"Sfärer: <b>atmosfären</b> (gashölje), <b>biosfären</b> (allt levande), <b>litosfären</b> (fasta ytskiktet), <b>hydrosfären</b> (allt vatten)."]},
-k6:{title:"Stenplaneten",src:"Boken s. 66–70, 72–75 + häftet",pts:[
-"Jorden uppstod för ca <b>4,5 miljarder år</b> sedan. Tunga ämnen sjönk mot mitten och bildade kärnan.",
-"Lager: <b>jordskorpan</b> (8–70 km), <b>manteln</b> (mest fast, delvis flytande), <b>yttre kärnan</b> (flytande), <b>inre kärnan</b> (fast p.g.a. högt tryck). Kärnan är mest <b>järn</b>.",
-"Litosfären är delad i <b>litosfärplattor</b> (kontinentalplattor) som flyter på manteln. De drivs av tyngdkraften, jordens rotation och magmans strömningar. Ca 1–10 cm/år.",
-"<b>Pangea</b>: superkontinent för ca 300 miljoner år sedan. Sydamerika och Afrika passar ihop som pusselbitar.",
-"Tre rörelser: <b>från varandra</b> (spridningszon, ny havsbotten, t.ex. Atlantiska centralryggen), <b>mot varandra</b> (kollisionszon, veckberg eller djuphavsgrav) och <b>i sidled</b> (San Andreas, jordbävningar).",
-"<b>Unga veckberg</b>: Himalaya, Anderna, Alperna (50–70 milj. år, höga och spetsiga). <b>Gamla</b>: Appalacherna, Uralbergen (nedslitna). <b>Horstar</b>: Schwarzwald, Vogeserna.",
-"<b>Jordbävning</b>: plattor fastnar, spänningar, berget spricker, energi frigörs som seismiska vågor. <b>Fokus/hypocentrum</b> inne i jorden, <b>epicentrum</b> på ytan ovanför. Styrka i <b>magnitud</b> (+1 = 10 ggr). Starkast: 9,5 Chile 1960.",
-"<b>Tsunami</b>: jordbävning under havet. Låg och snabb på havet, tiotals meter vid kusten. Varning: vattnet sjunker.",
-"<b>Magma</b> = smält sten inne i jorden, <b>lava</b> när den når ytan. Öppningen = <b>krater</b>. Faror: aska, brännheta gaser, lava, lerskred. Aska blir bördig jord.",
-"<b>Stratovulkan</b>: lager, explosiv (Stromboli, Fuji, Vesuvius). <b>Sköldvulkan</b>: flack, lugn (Mauna Loa).",
-"<b>Gejser</b>: het källa som sprutar vatten och ånga. Strokkur (Island), Old Faithful (Yellowstone). Island värmer hus med varmvattnet.",
-"<b>Eldringen i Stilla havet</b>: 75 % av vulkanerna, 90 % av jordbävningarna. <b>Marianergraven</b> (~11 km): Stillahavsplattan under Filippinska plattan. <b>Hawaii</b>: hetfläck.",
-"Atlantiska centralryggen ~16 000 km = världens längsta bergskedja. Himalaya högst (stiger 2–5 cm/århundrade). Alperna Europas högsta."]}
-};
-
-</script>
-<script>
-(function(){
-"use strict";
-const $app = document.getElementById('app');
-const CH = {k1:"Kap 1 · Kartor",k2:"Kap 2 · Jorden",k6:"Kap 6 · Stenplaneten"};
-const CHS = {k1:"Kap 1",k2:"Kap 2",k6:"Kap 6"};
-
-// ---------- lagring ----------
-const KEY = 'geoprov-v1';
-let store = {s:{}, ch:'all', theme:null};
-try{ const raw = localStorage.getItem(KEY); if(raw){ store = Object.assign(store, JSON.parse(raw)); } }catch(e){}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
-function stat(id){ return store.s[id] || (store.s[id] = {r:0,w:0}); }
-function record(id, ok){ const s = stat(id); if(ok){ s.r++; s.last=1; } else { s.w++; s.last=0; } save(); }
-
-// ---------- tema ----------
-function applyTheme(){ if(store.theme) document.documentElement.setAttribute('data-theme', store.theme); else document.documentElement.removeAttribute('data-theme'); }
-applyTheme();
-document.getElementById('themeBtn').onclick = () => {
-  const dark = store.theme ? store.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  store.theme = dark ? 'light' : 'dark'; save(); applyTheme();
-};
-
-// ---------- hjälp ----------
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const inCh = k => store.ch==='all' || store.ch===k;
-function h(html){ keyHandler=null; $app.innerHTML = html; window.scrollTo(0,0); }
-function tag(k){ return `<span class="tag ${k}">${CHS[k]}</span>`; }
-
-// Viktat urval: frågor man svarat fel på eller inte sett kommer oftare
-function weight(id){
-  const s = store.s[id];
-  if(!s) return 3;
-  let w = 1 + s.w*2 - s.r*0.6;
-  if(s.last===0) w += 3;
-  return Math.max(0.25, w);
-}
-function pick(items, n, idf){
-  const pool = items.map(it => ({it, w: weight(idf(it)) * (0.6+Math.random())}));
-  pool.sort((a,b)=>b.w-a.w);
-  return shuffle(pool.slice(0,n).map(p=>p.it));
-}
-
-const mcItems = () => MC.map((m,i)=>({id:'m'+i,k:m[0],q:m[1],a:m[2],w:m[3],e:m[4],s:m[5]})).filter(x=>inCh(x.k));
-const wrItems = () => WRITE.map((m,i)=>({id:'w'+i,k:m[0],q:m[1],a:m[2],e:m[3]})).filter(x=>inCh(x.k));
-const cardItems = () => CARDS.map((m,i)=>({id:'c'+i,k:m[0],t:m[1],d:m[2]})).filter(x=>inCh(x.k));
-
-// ---------- textjämförelse för skrivsvar ----------
-function norm(s){
-  return String(s).toLowerCase().replace(/−/g,'-').replace(/[°.!?"'()]/g,'').replace(/\s+/g,' ').trim();
-}
-function strip(s){ return norm(s).normalize('NFD').replace(/[̀-ͯ]/g,''); }
-function lev(a,b){
-  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
-  let prev=Array.from({length:n+1},(_,j)=>j);
-  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } prev=cur; }
-  return prev[n];
-}
-function checkWrite(input, answers){
-  const x = strip(input); if(!x) return {ok:false};
-  for(const a of answers){
-    const y = strip(a);
-    if(x===y) return {ok:true, exact: norm(input)===norm(a)};
-    if(/^[-+0-9, ]+$/.test(y)) continue; // siffror måste vara exakta
-    const tol = y.length>=9 ? 2 : (y.length>=5 ? 1 : 0);
-    if(lev(x,y)<=tol) return {ok:true, exact:false};
-    // tillåt "den heter X" / "X-plattan" osv.
-    if(y.length>=4 && (' '+x+' ').includes(' '+y+' ')) return {ok:true, exact:true};
-  }
-  return {ok:false};
-}
-
-// ---------- HEM ----------
-function home(){
-  const all = [...MC.map((_,i)=>'m'+i), ...WRITE.map((_,i)=>'w'+i)];
-  let seen=0, right=0, tot=0;
-  all.forEach(id=>{ const s=store.s[id]; if(s){ seen++; tot+=s.r+s.w; right+=s.r; } });
-  const wrongNow = all.filter(id=>store.s[id] && store.s[id].last===0).length;
-  const chips = [['all','Alla kapitel'],['k1',CH.k1],['k2',CH.k2],['k6',CH.k6]]
-    .map(([k,l])=>`<button class="chip" data-ch="${k}" aria-pressed="${store.ch===k}">${l}</button>`).join('');
-  h(`
-  <div class="chips">${chips}</div>
-  <div class="grid">
-    <button class="mode" data-go="mc"><span class="ic">✅</span><b>Flervalsfrågor</b><span>10 frågor åt gången, med förklaring efter varje svar.</span></button>
-    <button class="mode" data-go="cards"><span class="ic">🃏</span><b>Begreppskort</b><span>Vänd kortet och säg om du kunde. Svåra kort kommer tillbaka.</span></button>
-    <button class="mode" data-go="write"><span class="ic">✍️</span><b>Skriv svaret</b><span>Skriv själv. Små stavfel godkänns.</span></button>
-    <button class="mode" data-go="coord"><span class="ic">🧭</span><b>Gradnät & koordinater</b><span>Läs av och klicka ut koordinater på en karta.</span></button>
-    <button class="mode" data-go="exam"><span class="ic">📝</span><b>Provläge</b><span>20 blandade frågor. Resultat och rättning i slutet.</span></button>
-    <button class="mode" data-go="sum"><span class="ic">📖</span><b>Repetera</b><span>Det viktigaste från varje kapitel i korthet.</span></button>
-  </div>
-  ${wrongNow? `<div class="actions" style="justify-content:flex-start"><button class="btn" data-go="fix">🔁 Öva på ${wrongNow} frågor du svarade fel på senast</button></div>`:''}
-  <div class="stats">
-    <span>Övade frågor: <b>${seen}</b> av ${all.length}</span>
-    <span>Rätt totalt: <b>${tot? Math.round(100*right/tot):0} %</b></span>
-    ${seen? '<button class="iconbtn" id="reset">Nollställ statistik</button>':''}
-  </div>`);
-  $app.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ store.ch=b.dataset.ch; save(); home(); });
-  $app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>({mc:startMC,cards:startCards,write:startWrite,coord:startCoord,exam:startExam,sum:summary,fix:startFix})[b.dataset.go]());
-  const r=document.getElementById('reset'); if(r) r.onclick=()=>{ if(r.dataset.c){ store.s={}; save(); home(); } else { r.dataset.c=1; r.textContent='Säker? Klicka igen'; } };
-}
-const backBtn = () => `<button class="iconbtn" data-home>← Meny</button>`;
-function bindHome(){ $app.querySelectorAll('[data-home]').forEach(b=>b.onclick=home); }
-
-// ---------- FLERVAL ----------
-function startMC(list){
-  const items = list || pick(mcItems(), 10, x=>x.id);
-  runMC(items, 0, []);
-}
-function runMC(items, i, res){
-  if(i>=items.length) return mcDone(items, res);
-  const it = items[i];
-  const opts = shuffle([it.a, ...it.w]);
-  const L = 'ABCD';
-  h(`<div class="top">${backBtn()}<span>Fråga ${i+1} av ${items.length}</span></div>
-  <div class="bar"><i style="width:${100*i/items.length}%"></i></div>
-  <div class="card">
-    ${tag(it.k)}
-    <div class="q">${esc(it.q)}</div>
-    <div class="opts">${opts.map((o,j)=>`<button class="opt" data-o="${j}"><span class="k">${L[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>
-    <div id="fb"></div>
-  </div>`);
-  bindHome();
-  const btns = [...$app.querySelectorAll('.opt')];
-  const choose = j => {
-    if(btns[0].disabled) return;
-    const ok = opts[j]===it.a;
-    btns.forEach((b,k)=>{ b.disabled=true; if(opts[k]===it.a) b.classList.add('ok'); else if(k===j) b.classList.add('bad'); });
-    record(it.id, ok); res.push({it, ok, given:opts[j]});
-    document.getElementById('fb').innerHTML = `<div class="fb ${ok?'ok':'bad'}"><h3>${ok?'Rätt!':'Inte riktigt.'}</h3>${ok?'':`<p><b>Rätt svar:</b> ${esc(it.a)}</p>`}<p>${esc(it.e)}</p><span class="src">Källa: ${esc(it.s)}</span></div>
-    <div class="actions"><button class="btn primary" id="next">${i+1<items.length?'Nästa →':'Se resultat'}</button></div>`;
-    const n=document.getElementById('next'); n.focus(); n.onclick=()=>runMC(items,i+1,res);
-  };
-  btns.forEach((b,j)=>b.onclick=()=>choose(j));
-  keyHandler = e => {
-    const k = e.key.toUpperCase(); const j = L.indexOf(k); const d = '1234'.indexOf(e.key);
-    if(!btns[0].disabled){ if(j>=0&&j<opts.length) choose(j); else if(d>=0&&d<opts.length) choose(d); }
-    else if(e.key==='Enter'){ const n=document.getElementById('next'); if(n){ e.preventDefault(); n.click(); } }
-  };
-}
-function mcDone(items, res){
-  const r = res.filter(x=>x.ok).length;
-  const wrong = res.filter(x=>!x.ok).map(x=>x.it);
-  h(`<div class="top">${backBtn()}<span>Klart!</span></div>
-  <div class="card center">
-    <div class="muted">Du fick</div><div class="big">${r} / ${res.length}</div>
-    <div class="muted">${r===res.length?'Perfekt! 🎉':r>=res.length*0.7?'Bra jobbat!':'Fortsätt öva, det sitter snart.'}</div>
-    <div class="actions" style="justify-content:center">
-      ${wrong.length?'<button class="btn" id="again">Öva på de fel ('+wrong.length+')</button>':''}
-      <button class="btn primary" id="more">10 nya frågor</button>
+  <!-- QUIZ -->
+  <section id="p-quiz" class="panel">
+    <div id="setup" class="card setup">
+      <div>
+        <div class="label">Välj område</div>
+        <div class="chips" id="topicChips"></div>
+      </div>
+      <div>
+        <div class="label">Antal frågor</div>
+        <div class="chips" id="countChips"></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="startBtn">Starta quiz</button>
+        <button class="btn ghost" id="missedBtn" hidden>Öva på frågor jag missat (<span id="missedN">0</span>)</button>
+      </div>
+      <p class="small" id="poolInfo"></p>
     </div>
-  </div>
-  ${reviewList(res)}`);
-  bindHome();
-  const a=document.getElementById('again'); if(a) a.onclick=()=>startMC(shuffle(wrong));
-  document.getElementById('more').onclick=()=>startMC();
-}
-function reviewList(res){
-  const bad = res.filter(x=>!x.ok);
-  if(!bad.length) return '';
-  return `<div class="card" style="margin-top:14px"><b>Det här ska du titta extra på</b>
-  ${bad.map(x=>`<div class="rev"><div>${esc(x.it.q)}</div><div><span class="mark bad">✗</span><span class="muted">Ditt svar: ${esc(x.given||'(tomt)')}</span></div><div><span class="mark ok">✓</span>${esc(Array.isArray(x.it.a)?x.it.a[0]:x.it.a)}</div><div class="src">${esc(x.it.e)}</div></div>`).join('')}</div>`;
-}
-function startFix(){
-  const mcs = mcItems().filter(x=>store.s[x.id]&&store.s[x.id].last===0);
-  const wrs = wrItems().filter(x=>store.s[x.id]&&store.s[x.id].last===0);
-  if(mcs.length) return startMC(shuffle(mcs).slice(0,15));
-  if(wrs.length) return startWrite(shuffle(wrs).slice(0,15));
-  home();
-}
 
-// ---------- BEGREPPSKORT ----------
-let cardDir = 'tf';
-function startCards(){
-  const deck = pick(cardItems(), 15, x=>x.id);
-  runCards(deck, {known:0, total:deck.length, seen:new Set()});
-}
-function runCards(deck, st){
-  if(!deck.length){
-    h(`<div class="top">${backBtn()}<span></span></div><div class="card center"><div class="big">🎉</div><p>Du har gått igenom alla ${st.total} kort.</p><div class="actions" style="justify-content:center"><button class="btn primary" id="more">Nya kort</button></div></div>`);
-    bindHome(); document.getElementById('more').onclick=startCards; return;
-  }
-  const c = deck[0];
-  const front = cardDir==='tf' ? `<div class="term">${esc(c.t)}</div>` : `<div class="def">${esc(c.d)}</div>`;
-  const back = cardDir==='tf' ? `<div class="def">${esc(c.d)}</div>` : `<div class="term">${esc(c.t)}</div>`;
-  h(`<div class="top">${backBtn()}<span>Kvar: ${deck.length} · Kan: ${st.known}</span></div>
-  <div class="seg"><button data-d="tf" aria-pressed="${cardDir==='tf'}">Begrepp → förklaring</button><button data-d="ft" aria-pressed="${cardDir==='ft'}">Förklaring → begrepp</button></div>
-  <div class="flip" id="flip" tabindex="0" role="button" aria-label="Vänd kortet"><div class="in">
-    <div class="face">${tag(c.k)}<div style="height:10px"></div>${front}<span class="hint">Tryck för att vända (mellanslag)</span></div>
-    <div class="face back">${back}</div>
-  </div></div>
-  <div class="actions" id="cact" style="justify-content:center;visibility:hidden">
-    <button class="btn" id="no">😕 Kan inte än</button><button class="btn primary" id="yes">👍 Kunde</button>
-  </div>`);
-  bindHome();
-  const f=document.getElementById('flip');
-  const flip=()=>{ f.classList.toggle('on'); document.getElementById('cact').style.visibility='visible'; };
-  f.onclick=flip;
-  $app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ cardDir=b.dataset.d; runCards(deck,st); });
-  const ans = ok => { record(c.id, ok); const rest=deck.slice(1); if(ok){ st.known++; } else { rest.splice(Math.min(rest.length,3),0,c); } runCards(rest, st); };
-  document.getElementById('yes').onclick=()=>ans(true);
-  document.getElementById('no').onclick=()=>ans(false);
-  keyHandler = e => {
-    if(e.key===' '){ e.preventDefault(); flip(); }
-    else if(f.classList.contains('on')){ if(e.key==='ArrowRight'||e.key==='Enter') ans(true); else if(e.key==='ArrowLeft') ans(false); }
-  };
-}
+    <div id="play" class="card" hidden>
+      <div class="panel">
+        <div class="qmeta"><span id="qTopic"></span><span id="qCount"></span></div>
+        <div class="progress"><div id="bar" style="width:0%"></div></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts"></div>
+        <div class="explain" id="explain" hidden></div>
+        <div class="row">
+          <button class="btn primary" id="nextBtn" disabled>Nästa fråga</button>
+          <button class="btn ghost" id="quitBtn">Avbryt</button>
+          <span class="small">Tangenter: 1–4 svarar, Enter går vidare</span>
+        </div>
+      </div>
+    </div>
 
-// ---------- SKRIV SVARET ----------
-function startWrite(list){
-  const items = list || pick(wrItems(), 10, x=>x.id);
-  runWrite(items, 0, []);
-}
-function runWrite(items, i, res){
-  if(i>=items.length){
-    const r=res.filter(x=>x.ok).length; const wrong=res.filter(x=>!x.ok).map(x=>x.it);
-    h(`<div class="top">${backBtn()}<span>Klart!</span></div><div class="card center"><div class="muted">Du fick</div><div class="big">${r} / ${res.length}</div>
-    <div class="actions" style="justify-content:center">${wrong.length?'<button class="btn" id="again">Öva på de fel ('+wrong.length+')</button>':''}<button class="btn primary" id="more">10 nya frågor</button></div></div>${reviewList(res)}`);
-    bindHome(); const a=document.getElementById('again'); if(a) a.onclick=()=>startWrite(shuffle(wrong)); document.getElementById('more').onclick=()=>startWrite(); return;
-  }
-  const it = items[i];
-  h(`<div class="top">${backBtn()}<span>Fråga ${i+1} av ${items.length}</span></div>
-  <div class="bar"><i style="width:${100*i/items.length}%"></i></div>
-  <div class="card">${tag(it.k)}<div class="q">${esc(it.q)}</div>
-  <form id="f" autocomplete="off"><input type="text" id="inp" placeholder="Skriv ditt svar …" autocapitalize="off" spellcheck="false">
-  <div class="actions"><button type="button" class="btn ghost" id="skip">Vet inte</button><button class="btn primary" id="chk">Kontrollera</button></div></form>
-  <div id="fb"></div></div>`);
-  bindHome();
-  const inp=document.getElementById('inp'); inp.focus();
-  let done=false;
-  const finish = (given)=>{
-    if(done) return; done=true;
-    const c = checkWrite(given, it.a);
-    inp.disabled=true; document.getElementById('chk').style.display='none'; document.getElementById('skip').style.display='none';
-    const entry={it, ok:c.ok, given}; res.push(entry); record(it.id, c.ok);
-    const fb=document.getElementById('fb');
-    fb.innerHTML = `<div class="fb ${c.ok?'ok':'bad'}"><h3>${c.ok?(c.exact?'Rätt!':'Rätt! (kolla stavningen)'):'Inte riktigt.'}</h3><p><b>Svar:</b> ${esc(it.a[0])}</p><p>${esc(it.e)}</p></div>
-    <div class="actions">${c.ok?'':'<button class="btn ghost" id="ov">Jag hade rätt</button>'}<button class="btn primary" id="next">${i+1<items.length?'Nästa →':'Se resultat'}</button></div>`;
-    const ov=document.getElementById('ov'); if(ov) ov.onclick=()=>{ entry.ok=true; const s=stat(it.id); s.w=Math.max(0,s.w-1); s.r++; s.last=1; save(); ov.remove(); fb.querySelector('.fb').className='fb ok'; fb.querySelector('h3').textContent='Godkänt'; };
-    const n=document.getElementById('next'); n.focus(); n.onclick=()=>runWrite(items,i+1,res);
-  };
-  document.getElementById('f').onsubmit=e=>{ e.preventDefault(); if(!done) finish(inp.value); };
-  document.getElementById('skip').onclick=()=>finish('');
-  keyHandler=null;
-}
+    <div id="result" class="card" hidden>
+      <div class="panel">
+        <div class="label">Resultat</div>
+        <div class="row" style="gap:18px;align-items:flex-end">
+          <div class="score" id="scoreTxt"></div>
+          <div><div class="grade" id="gradeTxt"></div><div class="small" id="pctTxt"></div></div>
+        </div>
+        <div id="missedWrap">
+          <div class="label" style="margin-bottom:8px">Frågor du svarade fel på</div>
+          <ul class="missed" id="missedList"></ul>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="againBtn">Nytt quiz</button>
+          <button class="btn ghost" id="retryMissedBtn">Gör om de felaktiga</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-// ---------- KOORDINATER ----------
-const X0=24, Y0=22; // 1 grad = 1 enhet
-const px = lon => X0 + (lon+180);
-const py = lat => Y0 + (90-lat);
-function fmt(lat,lon){
-  const a = lat===0? '0°' : Math.abs(lat)+'°'+(lat>0?'N':'S');
-  const b = lon===0? '0°' : Math.abs(lon)+'°'+(lon>0?'E':'W');
-  return a+', '+b;
-}
-const lonTxt = lon => lon===0?'0°':Math.abs(lon)+(lon>0?'E':'W');
-function mapSVG(extra, hideNames){
-  let g='';
-  for(let lon=-170; lon<=170; lon+=10){ g+=`<line class="gl${lon%20?'':' g2'}" x1="${px(lon)}" y1="${py(90)}" x2="${px(lon)}" y2="${py(-90)}"/>`; }
-  for(let lat=-80; lat<=80; lat+=10){ g+=`<line class="gl${lat%20?'':' g2'}" x1="${px(-180)}" y1="${py(lat)}" x2="${px(180)}" y2="${py(lat)}"/>`; }
-  let lab='';
-  for(let lon=-160; lon<=160; lon+=40){ lab+=`<text x="${px(lon)}" y="${py(-90)+11}" text-anchor="middle">${lonTxt(lon)}</text>`; }
-  for(let lon=-140; lon<=140; lon+=40){ lab+=`<text x="${px(lon)}" y="${py(90)-4}" text-anchor="middle">${lonTxt(lon)}</text>`; }
-  for(let lat=-80; lat<=80; lat+=20){ lab+=`<text x="${px(-180)-3}" y="${py(lat)+3.5}" text-anchor="end">${lat===0?'0°':Math.abs(lat)+(lat>0?'N':'S')}</text>`; }
-  const sp=[[66.5,'Norra polcirkeln 66,5°N'],[23.5,'Kräftans vändkrets 23,5°N'],[-23.5,'Stenbockens vändkrets 23,5°S'],[-66.5,'Södra polcirkeln 66,5°S']];
-  const s=sp.map(([lat,n])=>`<line class="sp" x1="${px(-180)}" y1="${py(lat)}" x2="${px(180)}" y2="${py(lat)}"/>`+(hideNames?'':`<text class="lbl" x="${px(178)}" y="${py(lat)-2}" text-anchor="end">${n}</text>`)).join('');
-  return `<svg class="map" viewBox="0 0 ${X0+366} ${Y0+196}" id="map" role="img" aria-label="Gradnät">
-    <rect x="${px(-180)}" y="${py(90)}" width="360" height="180" fill="var(--card)" stroke="var(--muted)" stroke-width=".6"/>
-    ${g}${s}
-    <line class="eq" x1="${px(-180)}" y1="${py(0)}" x2="${px(180)}" y2="${py(0)}"/>
-    <line class="mer" x1="${px(0)}" y1="${py(90)}" x2="${px(0)}" y2="${py(-90)}"/>
-    ${hideNames?'':`<text x="${px(-178)}" y="${py(0)-3}" class="lbl" style="fill:var(--eq)">Ekvatorn</text><text x="${px(2)}" y="${py(-86)}" class="lbl" style="fill:var(--mer)">Nollmeridianen</text>`}
-    <text x="${px(-90)}" y="${py(-84)}" text-anchor="middle" class="lbl hk">VÄSTRA HALVKLOTET (W)</text>
-    <text x="${px(90)}" y="${py(-84)}" text-anchor="middle" class="lbl hk">ÖSTRA HALVKLOTET (E)</text>
-    ${lab}${extra||''}
-  </svg>
-  <div class="legend"><span><i style="background:var(--eq)"></i>Ekvatorn (breddgrad 0)</span><span><i style="background:var(--mer)"></i>Nollmeridianen (längdgrad 0)</span><span><i style="background:var(--special)"></i>Polcirklar och vändkretsar</span><span>Varje ruta = 10°</span></div>`;
-}
-function rndPoint(){
-  let lat, lon;
-  do{ lat = (Math.floor(Math.random()*15)-7)*10; lon = (Math.floor(Math.random()*35)-17)*10; } while(lat===0 && lon===0);
-  if(Math.random()<0.15) lat=0;
-  return {lat, lon};
-}
-function startCoord(){ runCoord({n:0, r:0}); }
-function runCoord(st){
-  const type = st.n%3===2 ? 'click' : (st.n%3===1 ? 'special' : 'read');
-  if(type==='special') return coordSpecial(st);
-  const p = rndPoint();
-  if(type==='read'){
-    const cand = new Set([fmt(p.lat,p.lon)]);
-    const vars=[[ -p.lat, p.lon],[p.lat,-p.lon],[-p.lat,-p.lon],[p.lat+10*(p.lat<70?1:-1),p.lon],[p.lat,p.lon+20*(p.lon<160?1:-1)]];
-    if(Math.abs(p.lon)<=80 && p.lat!==0) vars.push([p.lon, p.lat]);
-    for(const v of shuffle(vars)){ if(cand.size>=4) break; if(Math.abs(v[0])<=80 && Math.abs(v[1])<=180) cand.add(fmt(v[0],v[1])); }
-    const opts=shuffle([...cand]); const right=fmt(p.lat,p.lon);
-    h(`<div class="top">${backBtn()}<span>Rätt: ${st.r} av ${st.n}</span></div><div class="card">
-      <div class="q">Vilka koordinater har punkten?</div>
-      ${mapSVG(`<circle class="dot" cx="${px(p.lon)}" cy="${py(p.lat)}" r="4"/><circle cx="${px(p.lon)}" cy="${py(p.lat)}" r="8" fill="none" stroke="var(--ink)" stroke-width="1"/>`)}
-      <div class="opts" style="margin-top:12px">${opts.map((o,j)=>`<button class="opt" data-o="${j}"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
-      <div id="fb"></div></div>`);
-    bindHome();
-    const btns=[...$app.querySelectorAll('.opt')];
-    const choose=j=>{ if(btns[0].disabled) return; const ok=opts[j]===right; btns.forEach((b,k)=>{b.disabled=true; if(opts[k]===right) b.classList.add('ok'); else if(k===j) b.classList.add('bad');});
-      st.n++; if(ok) st.r++;
-      document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?'Rätt!':'Inte riktigt.'}</h3><p>Punkten ligger på <b>${right}</b>. ${tipLat(p.lat)} ${tipLon(p.lon)}</p><span class="src">Breddgraden (N/S) skrivs först, sedan längdgraden (E/W).</span></div><div class="actions"><button class="btn primary" id="next">Nästa →</button></div>`;
-      const n=document.getElementById('next'); n.focus(); n.onclick=()=>runCoord(st); };
-    btns.forEach((b,j)=>b.onclick=()=>choose(j));
-    keyHandler=e=>{ const j='ABCD'.indexOf(e.key.toUpperCase()); if(!btns[0].disabled&&j>=0&&j<opts.length) choose(j); else if(e.key==='Enter'){const n=document.getElementById('next'); if(n){e.preventDefault(); n.click();}} };
-  } else {
-    h(`<div class="top">${backBtn()}<span>Rätt: ${st.r} av ${st.n}</span></div><div class="card">
-      <div class="q">Klicka på <b>${fmt(p.lat,p.lon)}</b></div>
-      ${mapSVG(`<rect class="hit" x="${px(-180)}" y="${py(90)}" width="360" height="180" id="hit"/><g id="marks"></g>`)}
-      <div id="fb"></div></div>`);
-    bindHome();
-    const svg=document.getElementById('map'); let done=false;
-    svg.addEventListener('click', ev=>{
-      if(done) return;
-      const pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
-      const loc=pt.matrixTransform(svg.getScreenCTM().inverse());
-      const lon=Math.round((loc.x-X0-180)/10)*10, lat=Math.round((90-(loc.y-Y0))/10)*10;
-      if(Math.abs(lon)>180||Math.abs(lat)>90) return;
-      done=true; const ok = lat===p.lat && lon===p.lon; st.n++; if(ok) st.r++;
-      document.getElementById('marks').innerHTML = `<circle cx="${px(lon)}" cy="${py(lat)}" r="5" fill="${ok?'var(--ok)':'var(--bad)'}"/>` + (ok?'':`<circle cx="${px(p.lon)}" cy="${py(p.lat)}" r="5" fill="var(--ok)"/><circle cx="${px(p.lon)}" cy="${py(p.lat)}" r="9" fill="none" stroke="var(--ok)"/>`);
-      document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?'Rätt!':'Inte riktigt.'}</h3><p>${ok?'':`Du klickade på ${fmt(lat,lon)}. Den gröna punkten är ${fmt(p.lat,p.lon)}. `}${tipLat(p.lat)} ${tipLon(p.lon)}</p></div><div class="actions"><button class="btn primary" id="next">Nästa →</button></div>`;
-      const n=document.getElementById('next'); n.focus(); n.onclick=()=>runCoord(st);
-    });
-    keyHandler=e=>{ if(e.key==='Enter'){const n=document.getElementById('next'); if(n){e.preventDefault(); n.click();}} };
-  }
-}
-function tipLat(lat){ return lat===0?'Den ligger på ekvatorn.':(lat>0?'N betyder norr om ekvatorn.':'S betyder söder om ekvatorn.'); }
-function tipLon(lon){ return lon===0?'Den ligger på nollmeridianen.':(lon>0?'E betyder öster om nollmeridianen.':'W betyder väster om nollmeridianen.'); }
-const SPECIAL = [
-  {q:'Vilken linje går på 66,5°N?', a:'Norra polcirkeln', lat:66.5},
-  {q:'Vilken linje går på 23,5°N?', a:'Kräftans vändkrets', lat:23.5},
-  {q:'Vilken linje går på 0° breddgrad?', a:'Ekvatorn', lat:0},
-  {q:'Vilken linje går på 23,5°S?', a:'Stenbockens vändkrets', lat:-23.5},
-  {q:'Vilken linje går på 66,5°S?', a:'Södra polcirkeln', lat:-66.5},
-  {q:'Vilken linje går på 0° längdgrad, genom Greenwich?', a:'Nollmeridianen', lon:0},
-  {q:'Vilken linje följer 180-gradersmeridianen genom Stilla havet?', a:'Datumgränsen', lon:180},
-  {q:'Helsingfors ligger på 60°N, 24°E. På vilket halvklot ligger staden (norr/söder)?', a:'Norra halvklotet', opts:['Norra halvklotet','Södra halvklotet']},
-  {q:'En plats har koordinaterna 30°S, 60°W. Var ligger den?', a:'Söder om ekvatorn och väster om nollmeridianen', opts:['Söder om ekvatorn och väster om nollmeridianen','Norr om ekvatorn och väster om nollmeridianen','Söder om ekvatorn och öster om nollmeridianen','Norr om ekvatorn och öster om nollmeridianen']},
-  {q:'En plats har koordinaterna 40°N, 116°E. Var ligger den?', a:'Norr om ekvatorn och öster om nollmeridianen', opts:['Norr om ekvatorn och öster om nollmeridianen','Söder om ekvatorn och öster om nollmeridianen','Norr om ekvatorn och väster om nollmeridianen','Söder om ekvatorn och väster om nollmeridianen']},
+  <!-- ARBETSFRÅGOR -->
+  <section id="p-aq" class="panel" hidden>
+    <div class="card panel" style="gap:10px">
+      <p style="margin:0">Alla 39 arbetsfrågor med ett fullständigt svar enligt boken och häftet. Klicka på en fråga för att se svaret. Med granskningen påslagen ser du också vad som stod i häftet och vad som behöver rättas.</p>
+      <div class="legend">
+        <span><span class="pill R">Rätt</span> <span id="cR"></span></span>
+        <span><span class="pill O">Ofullständigt</span> <span id="cO"></span></span>
+        <span><span class="pill F">Fel</span> <span id="cF"></span></span>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="openAll">Visa alla svar</button>
+        <button class="btn ghost" id="toggleReview" aria-pressed="true">Dölj granskningen</button>
+        <button class="btn ghost" id="onlyBad" aria-pressed="false">Visa bara de som ska rättas</button>
+      </div>
+    </div>
+    <div class="aq" id="aqList"></div>
+  </section>
+
+  <!-- BEGREPP -->
+  <section id="p-terms" class="panel" hidden>
+    <p class="small" style="margin:0">Klicka på ett kort för att vända det. Försök förklara begreppet själv innan du vänder.</p>
+    <div class="terms" id="termList"></div>
+  </section>
+</div>
+
+<script>
+const TOPICS = {
+  mr: "Mänskliga rättigheter",
+  fn: "NF och FN",
+  eu: "Europarådet, EU och sanktioner",
+  val: "Välfärdsstaten",
+  skatt: "Skatter och problem"
+};
+
+// [ämne, fråga, rätt svar, [felaktiga], förklaring, källa]
+const Q = [
+ ["mr","Vilken organisation är världens största politiskt obundna människorättsorganisation?","Amnesty International",["Röda korset","Greenpeace","UNICEF"],"Amnesty har över tre miljoner medlemmar och är politiskt obunden.","Boken s. 33"],
+ ["mr","Hur arbetar Amnesty International för att stoppa kränkningar?","Genom påtryckningar mot stater och krav på att de skyldiga ställs inför rätta",["Genom att skicka en egen armé","Genom att döma brottslingar i en egen domstol","Genom att införa handelsförbud mot länder"],"Amnesty försöker förebygga, förhindra och stoppa kränkningar genom att utöva påtryckningar mot enskilda stater.","Boken s. 33"],
+ ["mr","I vilka regioner var risken störst att de mänskliga rättigheterna kränks (Human Rights Risk Index 2016)?","Afrika, Asien samt Mellanöstern och Nordafrika",["Nordamerika och Oceanien","Eurasien och Karibien","Europa och Nordamerika"],"Dessa regioner hade flest länder med extremt hög eller hög risk. Mellanöstern och Nordafrika hade inga länder med låg risk alls.","Boken s. 32"],
+ ["mr","Vilken region hade flest länder med låg risk för kränkningar av mänskliga rättigheter?","Eurasien (Europa)",["Afrika","Sydamerika","Mellanöstern och Nordafrika"],"Eurasien hade 23 länder med låg risk. Även Nordamerika och Oceanien klarade sig bra.","Boken s. 32"],
+ ["mr","Vem sammanställde Human Rights Risk Index?","Riskanalysföretaget Maplecroft",["FN:s säkerhetsråd","Amnesty International","Europarådet"],"Kartan och statistiken på s. 32 kommer från Maplecroft.","Boken s. 32"],
+ ["mr","Vad hände enligt Amnesty 2020 i den autonoma regionen Xinjiang i Kina?","Uiguerer och andra muslimska minoriteter tvångsinternerades i läger",["Sjukvårdsanställda avskedades efter kritik","Polisen dödade 17 personer per dag","Flyktingar placerades på öar i Stilla havet"],"Kinesiska staten tvångsinternerade uppemot en miljon uiguerer i så kallade avradikaliseringsläger.","Boken s. 33"],
+ ["mr","I vilket land dödades minst 3 181 människor av polisen under januari–juni 2020?","Brasilien",["Filippinerna","Indien","Nicaragua"],"Det blir ett medeltal på 17 döda per dag.","Boken s. 33"],
+ ["mr","Vilket land placerade flyktingar och asylsökande i fängelseliknande förvar på öarna Nauru och Manus?","Australien",["Storbritannien","Pakistan","Bangladesh"],"Flyktingarnas fysiska och psykiska hälsa skadades allvarligt.","Boken s. 33"],
+ ["mr","Vilken president förde ett blodigt ”krig mot droger” där tusentals misstänkta dödades av polis?","Rodrigo Duterte i Filippinerna",["Presidenten i Brasilien","Presidenten i Nicaragua","Premiärministern i Indien"],"Sedan Duterte tillträdde 2016 har tusentals misstänkta narkotikaanvändare och langare dödats av polis.","Boken s. 33"],
+ ["mr","Vad hände i Hongkong enligt Amnesty 2020?","Kina drev igenom en nationell säkerhetslag och fredliga demonstranter greps och torterades",["Äldre dog på äldreboenden utan vård","Arbetare blev utan inkomst under nedstängningar","Polisen lät bli att utreda brott mot minoriteter"],"Lagen ger myndigheterna rätt att straffa alla som upplevs äventyra den nationella säkerheten.","Boken s. 33"],
+ ["mr","Har FN en egen armé som kan ingripa mot stater som kränker mänskliga rättigheter?","Nej, men FN kan godkänna att andra länder går in militärt",["Ja, FN har en stående armé","Ja, men bara i Europa","Nej, och FN får aldrig godkänna militära insatser"],"FN har ingen egen armé eller polis. Säkerhetsrådet kan ändå godkänna att andra länder går in, till exempel för att stoppa ett krig.","Boken s. 34"],
+ ["mr","Varför har FN nästan aldrig ingripit militärt?","De fem stormakterna har vetorätt och stöder ofta olika sidor i konflikter",["FN har inga pengar till det","Generalförsamlingen röstar alltid nej","FN-stadgan förbjuder all militär"],"Exempel: i Syrienkriget som startade 2011 stödde Ryssland presidenten medan USA stödde rebellerna.","Boken s. 34"],
+ ["mr","Vad är enligt boken FN:s viktigaste arbete för de mänskliga rättigheterna?","Det konfliktförebyggande arbetet: att trygga tillgång till utbildning, vatten, mat och hälsovård",["Att döma krigsförbrytare","Att införa sanktioner","Att dela ut Nobels fredspris"],"Genom att förebygga konflikter försöker FN skydda människors grundläggande behov.","Boken s. 34"],
+ ["mr","Vad krävs för att en person ska kunna dömas av FN:s internationella domstolar?","Att personen utlämnas av den stat där hen befinner sig",["Att generalförsamlingen röstar ja","Att personen själv erkänner","Att Amnesty har anmält brottet"],"Domstolarna kan inte själva gripa någon, staten där personen finns måste lämna ut hen.","Boken s. 34"],
+ ["mr","Vad visar fallet där en rwandier dömdes av Östra Nylands tingsrätt 2009?","Att också enskilda länder kan döma krigsförbrytare",["Att bara FN kan döma krigsförbrytare","Att Finland har dödsstraff","Att Europadomstolen ligger i Finland"],"Rwandiern dömdes till livstids fängelse för delaktighet i folkmordet i Rwanda 1994.","Boken s. 34"],
+ ["mr","Vem var Ratko Mladic, även kallad Bosniens slaktare?","General som ledde de bosnienserbiska styrkorna under kriget i Bosnien-Hercegovina",["President i Jugoslavien","Ledare för Amnesty","FN:s generalsekreterare"],"Han dömdes 2017 till livstids fängelse av FN:s domstol ICTY för krigsförbrytelser, brott mot mänskligheten och folkmord.","Boken s. 35"],
+ ["mr","Ungefär hur många bosniakiska pojkar och män avrättades i massakern i Srebrenica 1995?","8 000",["800","80 000","161"],"FN har klassat massakern som ett folkmord.","Boken s. 35"],
+ ["mr","Vilken domstol dömde Ratko Mladic?","ICTY, FN:s specialdomstol för det forna Jugoslavien",["Europeiska domstolen i Strasbourg","Östra Nylands tingsrätt","Generalförsamlingen"],"ICTY upprättades 1993 och dömde totalt 161 personer.","Boken s. 35"],
+
+ ["fn","När grundades Nationernas förbund (NF)?","1920",["1914","1945","1955"],"NF var ett direkt resultat av första världskriget (1914–1918).","Häftet, boken"],
+ ["fn","Varför grundades Nationernas förbund?","För att skapa den världsfred som stormakterna i Europa inte kunde upprätthålla",["För att starta andra världskriget","För att samla Europas länder i en ekonomisk union","För att skydda de mänskliga rättigheterna i Europa"],"NF var en internationell fredsorganisation som bildades efter första världskriget.","Häftet"],
+ ["fn","Vem var drivande när Nationernas förbund bildades?","USA:s president Woodrow Wilson",["Franklin D. Roosevelt","Winston Churchill","Josef Stalin"],"Wilson var drivande, men ironiskt nog gick USA aldrig med.","Häftet"],
+ ["fn","Hur kunde länderna få inflytande i Nationernas förbund?","Alla stater, stora som små, hade en röst",["Röster fördelades efter folkmängd","Bara stormakterna fick rösta","Länderna köpte röster med medlemsavgifter"],"Varje medlemsstat hade en röst.","Häftet"],
+ ["fn","Varför försvann Nationernas förbund?","Det misslyckades, bland annat för att USA aldrig gick med, och kunde inte hindra andra världskriget",["Det slogs ihop med EU","Det flyttade till Genève och bytte namn","Sovjetunionen förbjöd det"],"Efter andra världskriget ersattes NF av Förenta nationerna 1945.","Häftet"],
+ ["fn","När grundades Förenta nationerna (FN)?","1945",["1920","1949","1955"],"FN grundades efter andra världskriget med ungefär femtio medlemsländer.","Häftet"],
+ ["fn","Hur många medlemsländer har FN i dag?","193",["50","15","27"],"De femtio grundarländerna hade över hälften av världens befolkning. I dag är 193 länder med.","Häftet"],
+ ["fn","När gick Finland med i FN?","1955",["1945","1989","1995"],"Finland blev medlem tio år efter att FN grundades.","Häftet"],
+ ["fn","I vilken stad har FN sitt högkvarter?","New York",["Genève","Bryssel","Strasbourg"],"FN-skrapan finns i New York.","Häftet"],
+ ["fn","Vad är generalförsamlingen?","FN:s församling där alla medlemsländer är representerade och har en röst var",["FN:s domstol","Ett råd med fem permanenta medlemmar","FN:s barnfond"],"Alla 193 länder sitter i generalförsamlingen. Den riktiga makten finns ändå i säkerhetsrådet.","Häftet"],
+ ["fn","Var finns den egentliga makten inom FN?","I säkerhetsrådet",["I generalförsamlingen","Hos generalsekreteraren","I UNESCO"],"Säkerhetsrådet har huvudansvaret för fred och säkerhet.","Boken s. 34, häftet"],
+ ["fn","Hur många medlemmar har FN:s säkerhetsråd?","15, varav 5 permanenta",["5, alla permanenta","193","10, varav 5 permanenta"],"De tio icke-permanenta platserna byts ut vartannat år.","Boken s. 34, häftet"],
+ ["fn","Vilket av länderna har INTE vetorätt i säkerhetsrådet?","Tyskland",["Kina","Frankrike","Storbritannien"],"Vetorätt har USA, Ryssland, Storbritannien, Frankrike och Kina.","Boken s. 34"],
+ ["fn","Vad betyder vetorätt?","Att ett enda land på egen hand kan stoppa ett beslut",["Att ett land får två röster","Att ett land får gå ut ur FN","Att ett land får bestämma vem som blir generalsekreterare ensam"],"Om ett av de fem permanenta länderna lägger in sitt veto går beslutet inte igenom.","Boken s. 38, häftet"],
+ ["fn","Varför kan andra länder tycka att vetorätten är orättvis?","Bara fem länder har den, och ett enda land kan stoppa något som nästan alla andra vill",["Den gäller bara små länder","Den kostar pengar att använda","Den används bara i generalförsamlingen"],"Stormakterna kan skydda sig själva och sina allierade, och därför kan FN sällan ingripa.","Boken s. 34"],
+ ["fn","Vad hände med Kinas plats i säkerhetsrådet 1971?","Republiken Kina (Taiwan) förlorade platsen till Folkrepubliken Kina",["Kina blev medlem för första gången","Kina förlorade sin vetorätt","Kina lämnade FN"],"Fyra av de permanenta medlemmarna har suttit där sedan starten, den femte platsen byttes 1971.","Boken s. 34"],
+ ["fn","Vad är säkerhetsrådets uppgift i första hand?","Att reda upp kriser med fredliga medel",["Att dela ut bistånd","Att döma krigsförbrytare","Att bestämma FN:s budget"],"Om det inte räcker kan säkerhetsrådet ta till militära medel för att tvinga stridande parter till fred.","Häftet"],
+ ["fn","Vad står WHO för?","Världshälsoorganisationen",["FN:s barnfond","FN:s organisation för utbildning, vetenskap och kultur","Världshandelsorganisationen"],"WHO är ett av FN:s fackorgan.","Häftet (FN-organ)"],
+ ["fn","Vad är UNICEF?","FN:s barnfond",["FN:s organisation för utbildning, vetenskap och kultur","Världshälsoorganisationen","FN:s flyktingorgan"],"UNICEF arbetar för barns rättigheter.","Häftet (FN-organ)"],
+ ["fn","Vad arbetar UNESCO med?","Utbildning, vetenskap och kultur",["Hälsa","Barn","Fred och säkerhet"],"UNESCO är FN:s organisation för utbildning, vetenskap och kultur.","Häftet (FN-organ)"],
+ ["fn","Vilka är FN:s viktigaste uppgifter?","Upprätthålla internationell fred, öka säkerheten och utveckla ekonomiskt, socialt och kulturellt samarbete",["Bestämma lagar i alla länder","Driva världens största armé","Sköta handeln inom Europa"],"Så står det i häftet om FN:s uppgifter.","Häftet"],
+ ["fn","Vem är FN:s generalsekreterare (enligt häftet)?","António Guterres",["Kofi Annan","Ban Ki-moon","Dag Hammarskjöld"],"Obs: generalsekreteraren leder FN:s sekretariat, inte generalförsamlingen som det står i häftet. Guterres mandat går ut vid årsskiftet 2026/2027.","Häftet"],
+
+ ["eu","Vilken organisation övervakar de mänskliga rättigheterna i Europa vid sidan av FN?","Europarådet",["Europeiska centralbanken","Nato","Nordiska rådet"],"Europarådet ska inte förväxlas med EU.","Boken s. 36"],
+ ["eu","När grundades Europarådet?","1949",["1920","1945","1989"],"Det grundades för att främja demokrati och mänskliga rättigheter i Europa.","Boken s. 36"],
+ ["eu","När blev Finland medlem i Europarådet, och varför så sent?","1989, eftersom Sovjetunionen inte tillät ett finländskt medlemskap",["1955, eftersom Finland inte var med i FN","1995, samtidigt som EU","1949, Finland var med från början"],"","Boken s. 36"],
+ ["eu","Vad är Europakonventionen?","En mer detaljerad version av FN:s förklaring om de mänskliga rättigheterna",["EU:s grundlag","Ett handelsavtal mellan EU och Ryssland","Ett avtal om gemensam valuta"],"Alla länder i Europarådet har undertecknat den. Dödsstraff är till exempel förbjudet.","Boken s. 36"],
+ ["eu","Var ligger Europeiska domstolen för mänskliga rättigheter?","Strasbourg",["Bryssel","Haag","Genève"],"Det är Europarådets egen domstol.","Boken s. 36"],
+ ["eu","Vilka ärenden avgörs i Europadomstolen för mänskliga rättigheter?","Klagomål från privatpersoner och organisationer som anser att deras rättigheter kränkts",["Tvister om handel mellan företag","Brott begångna av FN-personal","Val till Europaparlamentet"],"Domstolen kan döma stater att betala böter och ersättning till offren.","Boken s. 36"],
+ ["eu","Vad har de flesta fallen där Finland fått anmärkningar i Europadomstolen handlat om?","Rättegångar som hållit på för länge",["Tortyr i fängelser","Dödsstraff","Censur av tidningar"],"","Boken s. 36"],
+ ["eu","Vilka stater kan bli medlemmar i EU?","Bara demokratier som respekterar de mänskliga rättigheterna",["Alla länder i världen","Bara länder med euro","Bara länder som är med i Nato"],"EU ger också bidrag till projekt utanför EU som förbättrar de mänskliga rättigheterna.","Boken s. 36"],
+ ["eu","Vilket pris fick EU 2012 för sitt arbete för demokrati och mänskliga rättigheter?","Nobels fredspris",["Sacharovpriset","Nobelpriset i ekonomi","Europapriset"],"","Boken s. 36"],
+ ["eu","Vad är Sacharovpriset?","Europaparlamentets pris för tankefrihet till någon som kämpat för mänskliga rättigheter",["FN:s pris för fred","Ett pris i litteratur","Amnestys medlemspris"],"Det delas ut den 10 december. Malala Yousafzai fick priset 2013.","Boken s. 36"],
+ ["eu","Vad är sanktioner?","Åtgärder mot ett land för att visa sitt missnöje och tvinga det att respektera mänskliga rättigheter",["Bidrag till fattiga länder","Domar i Europadomstolen","FN:s fredsbevarande trupper"],"Det finns diplomatiska och ekonomiska sanktioner.","Boken s. 37"],
+ ["eu","Vad innebär diplomatiska sanktioner?","Att en stat avbryter allt politiskt samarbete och kallar hem sina ambassadörer",["Att man slutar köpa ett lands varor","Att man fryser medborgares pengar","Att man skickar soldater"],"","Boken s. 37"],
+ ["eu","Vad innebär ekonomiska sanktioner?","Import- eller exportförbud mot alla eller vissa varor",["Att ambassadörer kallas hem","Att ett land utesluts ur FN","Att ett land får vetorätt"],"Även frysta tillgångar hör hit, som när EU frös ryska medborgares tillgångar.","Boken s. 37"],
+ ["eu","Mot vilket land har EU infört sanktioner efter ockupationen av Krim och den fullskaliga invasionen av Ukraina 2022?","Ryssland",["Kina","Saudiarabien","Vitryssland enbart"],"Sanktionerna utökades ytterligare när Ryssland invaderade Ukraina våren 2022.","Boken s. 37"],
+ ["eu","Varför har man inte infört sanktioner mot Kina och Saudiarabien trots grova kränkningar?","Länderna är ekonomiskt beroende av handeln med Kina och oljan från Saudiarabien",["De kränker inte mänskliga rättigheter","De har vetorätt i EU","De är medlemmar i Europarådet"],"De ekonomiska intressena går före de mänskliga rättigheterna.","Boken s. 37"],
+ ["eu","Med vilket land har inget EU-land något ekonomiskt eller politiskt samarbete?","Nordkorea",["Kina","Ryssland","Sverige"],"EU genomför alla sanktioner som FN:s säkerhetsråd beslutar om.","Boken s. 37"],
+
+ ["val","Vad är idén med en välfärdsstat?","Att alla ska ha ett socialt skyddsnät",["Att alla ska betala lika mycket skatt","Att staten äger alla företag","Att ingen ska behöva arbeta"],"Även den som inte kan arbeta ska kunna leva ett gott liv, eftersom alla har tillgång till de mest grundläggande behoven.","Boken s. 40"],
+ ["val","Vilka grundläggande behov har alla i en välfärdsstat rätt till, oberoende av inkomst?","Bostad, mat och sjukvård",["Bil, mobil och dator","Semesterresor","Gratis el"],"","Boken s. 40"],
+ ["val","Vilka ansvarar för invånarnas välfärd i Finland och bildar tillsammans den offentliga sektorn?","Staten, välfärdsområdena och kommunerna",["Företagen och föreningarna","Bara staten","EU och FN"],"Häftet nämner staten och kommunerna. Boken nämner också välfärdsområdena.","Boken s. 40"],
+ ["val","Vad hör till den privata sektorn?","Företag, föreningar och intresseorganisationer",["Kommuner och välfärdsområden","Polis och domstolar","FPA"],"","Häftet"],
+ ["val","Vem ansvarar för de flesta bidrag som betalas ut till personer som inte själva kan arbeta?","Staten",["Kommunerna","Välfärdsområdena","Företagen"],"Till exempel studerande, arbetslösa, sjuka, personer med funktionsnedsättning, föräldralediga och pensionärer.","Boken s. 40"],
+ ["val","Vad gör Folkpensionsanstalten (FPA)?","Förmedlar finska statens bidrag",["Driver sjukhus","Samlar in kommunalskatten","Dömer i rättegångar"],"FPA kan också betala utkomststöd.","Boken s. 40"],
+ ["val","Vilka bidrag är lika stora för alla?","Barnbidrag och studiestöd",["Pension och arbetslöshetsförmåner","Föräldrapenning och sjukdagpenning","Utkomststöd och bostadsbidrag"],"","Boken s. 40"],
+ ["val","Vad avgör hur stor pensionen, arbetslöshetsförmånen och föräldraförmånen blir?","Hur länge man har arbetat och hur hög lönen har varit",["Hur gammal man är","Var i Finland man bor","Hur många barn man har"],"","Boken s. 40"],
+ ["val","Vilken är finska statens högsta enskilda utgift?","Pensionerna",["Försvaret","Vägarna","Skolorna"],"","Boken s. 40"],
+ ["val","Vad är utkomststöd?","Stöd till en person eller familj vars inkomster inte räcker till de dagliga utgifterna",["Lön till studerande","Stöd till företag","Pension till alla över 65"],"FPA betalar utkomststöd.","Boken s. 40"],
+ ["val","Vad ansvarar kommunerna för?","Bland annat barndagvård och utbildning",["Försvaret","Pensioner","Polisen"],"Kommunerna betalar också understöd till personer med små inkomster för utgifter som FPA inte ersätter.","Boken s. 40"],
+ ["val","Vad ansvarar välfärdsområdena för?","Hälso-, sjuk- och tandvård samt skolornas kurators- och psykologtjänster",["Grundskolan","Vägar och broar","Pensionerna"],"Helsingfors och Åland hör inte till något välfärdsområde, där sköter kommunen vården.","Boken s. 40–41"],
+ ["val","Vad är en subventionerad tjänst?","En tjänst där man själv betalar en del men den offentliga sektorn står för största delen",["En tjänst som är helt gratis","En tjänst som bara privata företag erbjuder","En tjänst som bara finns för pensionärer"],"Exempel: sjukvård, barndagvård, tandvård, äldringsvård och simhallsbesök.","Boken s. 41"],
+ ["val","Vilket är ett exempel på en subventionerad tjänst?","Barndagvård",["Grundskolan","Skolmaten i grundskolan","Förskolan"],"Grundskola, skolmat och förskola är gratis för barn. Dagvård är subventionerad.","Boken s. 41"],
+ ["val","Vilka tjänster är gratis för barn 0–15 år?","Hälsovård, tandvård, förskola, grundskola och skolmat",["Allt, även dagvård och medicin","Bara grundskolan","Ingenting"],"Dagvården är subventionerad, alltså inte helt gratis.","Boken s. 41"],
+ ["val","Vad har alla som varit tillsvidareanställda i minst tio år rätt till sedan 1977?","Fem veckors betald semester",["Tre månaders betald semester","Gratis tandvård","Dubbel lön i december"],"","Boken s. 41"],
+ ["val","Vad används arbetsgivaravgifterna till?","Pensioner, arbetslöshetsförsäkringar och sjukförsäkringar",["Vägar och broar","Företagens vinst","Kommunalval"],"Arbetsgivarna betalar avgiften till staten för varje anställd.","Boken s. 41"],
+ ["val","Vad är inkomstöverföringar?","Att staten för över pengar från dem som arbetar och betalar skatt till dem som inte har tillräckliga inkomster",["Att man flyttar pengar mellan egna bankkonton","Att företag betalar löner","Att EU ger bidrag till Finland"],"Bidragen kallas därför inkomstöverföringar.","Boken s. 42"],
+
+ ["skatt","Vad mäter skattetrycket?","Hur stor del av våra inkomster som går till skatt",["Hur många skatter det finns","Hur stor statsskulden är","Hur mycket företagen tjänar"],"De nordiska länderna har ett skattetryck över 40 procent.","Boken s. 42"],
+ ["skatt","Ungefär hur högt är skattetrycket i de nordiska länderna?","Över 40 procent",["Cirka 10 procent","Cirka 25 procent","Över 80 procent"],"Bland de högsta i världen.","Boken s. 42"],
+ ["skatt","Vilka är statens viktigaste inkomster?","Mervärdesskatten (momsen), inkomstskatten och samfundsskatten",["Kommunalskatten och fastighetsskatten","Böter och avgifter","Lån från banker"],"","Boken s. 43, häftet"],
+ ["skatt","Vad är momsen (mervärdesskatten)?","En skatt som finns inbakad i alla varor och tjänster vi köper",["En skatt på företagens vinst","En skatt som dras från lönen","En avgift för läkarbesök"],"Momssatsen kan skilja sig beroende på vara.","Boken s. 43, häftet"],
+ ["skatt","Vad är samfundsskatt?","Skatten som företagen betalar på sin vinst",["Skatt på bensin","Skatt som dras från lönen","Skatt på hus och tomter"],"Kommunerna får också en del av samfundsskatten.","Boken s. 43"],
+ ["skatt","Vad är inkomstskatt?","Skatt som dras direkt från lönen för alla som arbetar",["Skatt som finns i alla varor","Skatt på företagens vinst","Skatt på bilar"],"Hög lön ger högre skatt, låg lön ger lägre skatt.","Boken s. 43, häftet"],
+ ["skatt","Vilken är kommunernas viktigaste inkomst?","Kommunalskatten",["Momsen","Samfundsskatten","Bilskatten"],"Den dras direkt från lönen på alla som bor i kommunen.","Boken s. 43"],
+ ["skatt","Vem bestämmer hur hög kommunalskatten är?","Kommunen själv, och procenten är lika för alla i kommunen",["Riksdagen, lika i hela landet","EU","Varje invånare själv"],"","Boken s. 43"],
+ ["skatt","Varför är det viktigt för en kommun att ha många framgångsrika företag?","Kommunen får en del av samfundsskatten och invånarna får arbete och betalar skatt",["Företag betalar kommunens alla räkningar","Företagen bestämmer över kommunen","Det är inte viktigt"],"En kommun med få företag, hög arbetslöshet och många pensionärer har mindre skatteinkomster.","Boken s. 43"],
+ ["skatt","Hur mycket skatt samlade staten och kommunerna in år 2020?","99 miljarder euro",["9,9 miljarder euro","990 miljarder euro","1 miljard euro"],"Pengarna omvandlades till stöd, bidrag och offentliga tjänster.","Boken s. 43"],
+ ["skatt","Ungefär hur mycket kostar en elevs grundskola per år?","8 955 euro",["895 euro","89 550 euro","Ingenting"],"Eleven betalar inget själv, men den verkliga kostnaden betalas med skatt.","Boken s. 43"],
+ ["skatt","Vilket område hade de största offentliga utgifterna år 2019?","Social trygghet",["Försvar","Miljöskydd","Kultur och religion"],"De offentliga konsumtionsutgifterna var totalt 128 miljarder euro, varav kommunerna stod för 52,8 miljarder.","Boken s. 43"],
+ ["skatt","Vilket är ett problem med välfärdsstaten?","Hög statsskuld, eftersom skatterna inte räcker och staten lånar varje år",["För låga skatter","För få pensionärer","För många företagare"],"Statsskulden är så hög att få tror att den någonsin kan betalas bort.","Boken s. 44"],
+ ["skatt","Varför gör de höga skatterna det svårt för Finland?","Företag och personer kan flytta till länder med lägre skatter, löner och arbetsgivaravgifter",["Folk slutar handla","Skatterna går till andra länder","EU tar alla skatter"],"När ett företag flyttar utomlands försvinner arbetstillfällen och skattepengar.","Boken s. 44"],
+ ["skatt","Varför blir välfärden allt dyrare?","Finländarna lever allt längre och sjukvården blir allt mer avancerad",["Färre barn går i skola","Skatterna sänks varje år","Kommunerna läggs ner"],"","Boken s. 44"],
+ ["skatt","Varför har välfärdssamhället kritiserats för att inte uppmuntra till företagsamhet?","Anställda har förmåner som semester, sjukledighet och föräldraledighet som företagare saknar",["Företag är förbjudna i Finland","Företagare betalar ingen skatt","Det finns för många företagare"],"År 2020 var drygt 8 procent av de sysselsatta egenföretagare.","Boken s. 44"],
+ ["skatt","Vad betyder individualism?","Att man betonar den enskilda personens rätt gentemot samhällets krav",["Att gemensamma intressen sätts före individens","Att alla äger allt gemensamt","Att staten bestämmer allt"],"Välfärdssamhället har kritiserats för att göra oss till individualister som i första hand tänker på oss själva.","Boken s. 45"],
+ ["skatt","Vad betyder kollektivism?","Att gemensamma intressen sätts före individens",["Att den enskilda personens rätt går först","Att man samlar på saker","Att man bor ensam"],"","Boken s. 45"],
+ ["skatt","Vilken kritik mot välfärdssamhället handlar om ensamhet?","Äldre bor ensamma och staten tar ansvar i stället för familjen, så många lider av ensamhet",["Det finns för många storfamiljer","Ungdomar bor hemma för länge","Äldre får inte bo hemma"],"Ingen annanstans i världen finns det så många ensamhushåll som i Norden.","Boken s. 44–45"]
 ];
-function coordSpecial(st){
-  const s = SPECIAL[Math.floor(Math.random()*SPECIAL.length)];
-  const all=['Norra polcirkeln','Kräftans vändkrets','Ekvatorn','Stenbockens vändkrets','Södra polcirkeln','Nollmeridianen','Datumgränsen'];
-  const opts = s.opts ? shuffle(s.opts) : shuffle([s.a, ...shuffle(all.filter(x=>x!==s.a)).slice(0,3)]);
-  let mark='';
-  if(s.lat!==undefined) mark=`<line x1="${px(-180)}" y1="${py(s.lat)}" x2="${px(180)}" y2="${py(s.lat)}" stroke="var(--ink)" stroke-width="3" opacity=".75"/>`;
-  if(s.lon!==undefined) mark=`<line x1="${px(s.lon===180?179.5:s.lon)}" y1="${py(90)}" x2="${px(s.lon===180?179.5:s.lon)}" y2="${py(-90)}" stroke="var(--ink)" stroke-width="3" opacity=".75"/>`;
-  h(`<div class="top">${backBtn()}<span>Rätt: ${st.r} av ${st.n}</span></div><div class="card">
-    <div class="q">${esc(s.q)}</div>
-    ${s.opts?'':`<div class="muted" style="margin:-8px 0 10px;font-size:.9rem">Den tjocka svarta linjen visar var den går. Namnen är dolda, försök utan att fuska!</div>`}
-    ${s.opts?'':mapSVG(mark,true)}
-    <div class="opts" style="margin-top:12px">${opts.map((o,j)=>`<button class="opt" data-o="${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>
-    <div id="fb"></div></div>`);
-  bindHome();
-  const btns=[...$app.querySelectorAll('.opt')];
-  const choose=j=>{ if(btns[0].disabled) return; const ok=opts[j]===s.a; btns.forEach((b,k)=>{b.disabled=true; if(opts[k]===s.a) b.classList.add('ok'); else if(k===j) b.classList.add('bad');}); st.n++; if(ok) st.r++;
-    document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?'Rätt!':'Inte riktigt.'}</h3><p>Rätt svar: <b>${esc(s.a)}</b>.</p><span class="src">Polcirklarna 66,5°, vändkretsarna 23,5°, ekvatorn 0°, nollmeridianen 0° (Greenwich), datumgränsen 180°.</span></div><div class="actions"><button class="btn primary" id="next">Nästa →</button></div>`;
-    const n=document.getElementById('next'); n.focus(); n.onclick=()=>runCoord(st); };
-  btns.forEach((b,j)=>b.onclick=()=>choose(j));
-  keyHandler=e=>{ const j='ABCD'.indexOf(e.key.toUpperCase()); if(!btns[0].disabled&&j>=0&&j<opts.length) choose(j); else if(e.key==='Enter'){const n=document.getElementById('next'); if(n){e.preventDefault(); n.click();}} };
+
+// Arbetsfrågor: [fråga, elevens svar, status R/O/F, fullständigt svar, kommentar]
+const AQ = [
+ ["I vilka delar av världen är det hög risk att de mänskliga rättigheterna kränks?","Sydamerika, Asien, Afrika, Karibien, Eurasien, Mellanöstern och norra Afrika, Nordamerika och Oceanien.","F","Afrika, Asien samt Mellanöstern och Nordafrika har flest länder med extremt hög eller hög risk. Även Sydamerika har många länder med hög risk.","Svaret räknar upp nästan alla regioner, och flera av dem står också i svaret på fråga 2. Nordamerika, Oceanien och Eurasien hör till de regioner där risken är lägst (diagrammet s. 32)."],
+ ["I vilka delar av världen respekterar man de mänskliga rättigheterna?","Karibien, Eurasien, Nordamerika och Oceanien.","O","Eurasien (främst Europa), Nordamerika och Oceanien har flest länder med låg risk.","Karibien har mest medelhög och hög risk och bara två länder med låg risk, så den passar sämre här."],
+ ["Nämn en internationell organisation som arbetar för de rättigheterna.","Amnesty International.","R","Amnesty International. Andra exempel: FN, Europarådet, EU och Europeiska domstolen för mänskliga rättigheter.",""],
+ ["På vilket sätt jobbar organisationen för att de mänskliga rättigheterna inte ska bli kränkta?","Genom att utöva påtryckningar mot enskilda stater och kräva att de som gör sig skyldiga till övergrepp ställs inför rätta.","R","Amnesty försöker förebygga, förhindra och stoppa kränkningar genom att utöva påtryckningar mot enskilda stater och kräva att de skyldiga ställs inför rätta.",""],
+ ["Ge exempel på människorättskränkningar som förekommer i delar av världen.","T.ex. att någon inte får tillgång till sjukvård.","O","Från boken s. 33: uiguerer tvångsinterneras i läger i Xinjiang (Kina), fredliga demonstranter grips och torteras i Hongkong, polisen dödade över 3 000 personer i Brasilien på ett halvår, flyktingar hålls i fängelseliknande förvar av Australien, Dutertes krig mot droger i Filippinerna. Allmänt: tortyr, diskriminering, slaveri och folkmord.","Bara ett exempel. Frågan ber om flera, så lägg till två eller tre från listan på s. 33."],
+ ["När grundades Nationernas förbund?","1920","R","1920, som ett resultat av första världskriget.",""],
+ ["Varför grundades Nationernas förbund?","För att försöka skapa den världsfred som stormakterna i Europa inte kunde upprätthålla.","R","Det var en internationell fredsorganisation som skulle skapa den världsfred som stormakterna i Europa inte kunde upprätthålla efter första världskriget.",""],
+ ["På vilket sätt kunde länderna få inflytande i Nationernas förbund?","Genom att rösta.","O","Alla stater, stora som små, hade en röst var.","Rätt tänkt, men skriv ut det viktiga: varje land hade lika mycket att säga till om, en röst var."],
+ ["Vilken person var drivande när man bildade Nationernas förbund?","USA:s president Woodrow Wilson.","R","USA:s president Woodrow Wilson.",""],
+ ["Varför försvann Nationernas förbund?","För att USA aldrig gick med.","O","NF misslyckades, mycket på grund av att stormakten USA aldrig gick med. Det kunde inte hindra andra världskriget och ersattes av FN 1945.","Rätt orsak enligt häftet, men svaret blir mer fullständigt om man nämner att NF inte kunde stoppa andra världskriget och ersattes av FN."],
+ ["När grundades Förenta nationerna?","1945","R","1945, efter andra världskriget, med ungefär femtio medlemsländer.",""],
+ ["Hur många länder finns med i Förenta nationerna?","193","R","193 länder.",""],
+ ["Vad är Förenta nationernas viktigaste uppgifter?","Att upprätthålla internationell fred, utveckla den sociala ekonomin och de sociala och kulturella samarbetet.","R","Att upprätthålla internationell fred, öka säkerheten och utveckla det internationella ekonomiska, sociala och kulturella samarbetet.","Lägg gärna till ”öka säkerheten”, som står i häftet."],
+ ["Vad är generalförsamlingen?","Leds av generalsekreteraren Guterres.","F","Generalförsamlingen är FN:s församling där alla 193 medlemsländer är representerade och har en röst var.","Svaret säger inte vad generalförsamlingen är. Dessutom stämmer det inte i sak: generalsekreteraren (António Guterres) leder FN:s sekretariat, medan generalförsamlingen har en egen ordförande som byts varje år. Felet finns redan i häftet."],
+ ["Var finns den egentliga makten inom Förenta nationerna?","I säkerhetsområdet.","F","I säkerhetsrådet.","Fel ord: det heter säkerhetsrådet. Lätt att tappa poäng på provet för det."],
+ ["Vad är veto?","Att ett land kan göra så att beslut inte kommer igenom.","R","Rätten för ett av de fem permanenta medlemsländerna i säkerhetsrådet att ensamt stoppa ett beslut.",""],
+ ["Vilka länder har vetorätt?","USA, Ryssland, Storbritannien, Frankrike och Kina.","R","USA, Ryssland, Storbritannien, Frankrike och Kina.",""],
+ ["Vad kan man göra ifall man har vetorätt? Varför kan andra länder tycka att vetorätten är orättvis?","Man kan stoppa beslut från att gå igenom. Andra länder får inte som de vill.","O","Man kan ensam stoppa ett beslut i säkerhetsrådet. Det kan kännas orättvist eftersom bara fem länder har vetorätt, ett enda land kan stoppa något som nästan alla andra vill, och stormakterna kan skydda sig själva och sina allierade. Därför kan FN sällan ingripa, till exempel i Syrienkriget.","Första delen är rätt. Andra delen behöver förklaras bättre: varför är det orättvist?"],
+ ["När gick Finland med i Förenta nationerna?","1955","R","1955.",""],
+ ["I vilken stad har Förenta nationerna sitt högkvarter?","New York","R","New York.",""],
+ ["Nämn tre underavdelningar inom Förenta nationerna.","WHO, UNICEF och UNESCO.","R","WHO = Världshälsoorganisationen, UNICEF = FN:s barnfond, UNESCO = FN:s organisation för utbildning, vetenskap och kultur.","Rätt. Skriv gärna ut vad förkortningarna står för, det kan komma på provet."],
+ ["Vad heter organisationen inom Europa som övervakar de mänskliga rättigheterna?","Europarådet.","R","Europarådet (grundat 1949). Det har en egen domstol i Strasbourg, Europeiska domstolen för mänskliga rättigheter.",""],
+ ["Vad är sanktioner? Hur fungerar sanktioner? Ge exempel på ett land som har fått sanktioner riktade mot sig.","Att enskilda stater kan försöka tvinga varandra att följa de mänskliga rättigheterna. Det funkar genom att visa sitt missnöje genom att sluta exportera eller importera till dem. T.ex. Ryssland har fått en sanktion mot sig.","O","Sanktioner är åtgärder mot ett land för att visa missnöje och tvinga det att respektera mänskliga rättigheterna. Diplomatiska sanktioner: man avbryter det politiska samarbetet och kallar hem sina ambassadörer. Ekonomiska sanktioner: import- eller exportförbud mot alla eller vissa varor, eller frysta tillgångar. Exempel: Ryssland efter ockupationen av Krim och invasionen av Ukraina 2022, och Nordkorea.","Bra svar. Det som saknas är diplomatiska sanktioner (hemkallade ambassadörer)."],
+ ["Vad menar man med den offentliga sektorn?","Offentliga sektorn: kommun, stat.","O","Den offentliga sektorn är staten, välfärdsområdena och kommunerna, alltså den del av samhället som sköts med skattepengar och ansvarar för invånarnas välfärd.","Välfärdsområdena saknas (boken s. 40). Förklara gärna också vad sektorn gör, inte bara vilka som ingår."],
+ ["Vad menar man med den privata sektorn?","Företag, föreningar, intresseorganisationer, ideella föreningar.","R","Företag, föreningar, intresseorganisationer och ideella föreningar.",""],
+ ["Vad är ett välfärdssamhälle?","Att alla ska ha ett socialt skyddsnät.","R","Ett samhälle där alla har ett socialt skyddsnät. Även de som inte kan arbeta har tillgång till de mest grundläggande behoven, oberoende av inkomst.","Rätt. Kan byggas ut med att det gäller även dem som inte kan arbeta."],
+ ["Vad har alla medborgare som bor i en välfärdsstat rätt till?","Bostad, mat och sjukvård.","R","Bostad, mat och sjukvård, alltså de mest grundläggande behoven. Boken s. 45 nämner också utbildning, vård och omsorg, mediciner samt kultur och idrott.",""],
+ ["Vilka instanser i Finland ansvarar för invånarnas välfärd?","Staten, välfärdsområdena och kommunerna.","R","Staten, välfärdsområdena och kommunerna.",""],
+ ["Ge exempel på olika stöd och bidrag som man kan få i Finland. Du behöver även kunna förklara dem.","Studera, arbetslös.","F","Barnbidrag (till familjer med barn, lika stort för alla), studiestöd (till studerande), arbetslöshetsdagpenning (till den som blivit arbetslös), föräldrapenning (när man är hemma med ett nyfött barn), sjukdagpenning (när man är sjuk och inte kan arbeta), bostadsbidrag (hjälp med hyran vid låg inkomst), pension (till äldre som slutat arbeta), utkomststöd (när inkomsterna inte räcker till dagliga utgifter) och moderskapsförpackningen.","Svaret nämner grupper av människor, inte stöd eller bidrag, och förklarar dem inte. Listan på s. 40 i boken har alla stöd."],
+ ["Vad gör Folkpensionsanstalten?","Förmedlar finska statens bidrag.","R","FPA förmedlar finska statens bidrag och betalar också utkomststöd.",""],
+ ["Vilka bidrag är lika stora för alla?","Barnbidrag, studiebidrag.","R","Barnbidrag och studiestöd.",""],
+ ["Vilka bidrag skiljer sig åt mellan människor? Vad är det som gör att bidragen ser olika ut?","Pension, arbetslöshetsförmåner och föräldraförmåner. Hur länge man har arbetat och hur hög inkomst man har.","R","Pension, arbetslöshetsförmåner och föräldraförmåner. Storleken beror på hur länge man har arbetat och hur hög lönen har varit.",""],
+ ["Den offentliga sektorn kan erbjuda subventionerade tjänster. Ge exempel på sådana.","Undervisning, hälsovård, tandvård.","O","Sjukvård, barndagvård, tandvård, äldringsvård och simhallsbesök. Man betalar en del själv och den offentliga sektorn står för största delen.","Hälsovård och tandvård stämmer. Undervisning passar sämre, eftersom grundskola och andra stadiet är helt gratis, inte subventionerade. Byt till dagvård eller simhallsbesök."],
+ ["Vad innebär inkomstöverföring?","Att staten för över pengarna från personen som arbetar och betalar skatt till personer som inte har tillräckliga inkomster.","R","Att staten för över pengar från personer som arbetar och betalar skatt till personer som inte har tillräckliga inkomster.",""],
+ ["Vilka är statens viktigaste inkomster? Berätta om varje inkomstform.","Mervärdesskatten: momsen. Inkomstskatt: skatt som dras direkt från lönen. Samfundsskatt: skatten som företagen betalar på sin vinst.","O","Mervärdesskatten (momsen) är inbakad i alla varor och tjänster vi köper. Inkomstskatten dras direkt från lönen för alla som arbetar, hög lön ger högre skatt. Samfundsskatten betalar företagen på sin vinst.","Momsen är bara namngiven, inte förklarad. Frågan ber om en förklaring för varje inkomstform."],
+ ["Vilka är kommunens viktigaste inkomster? Berätta om varje inkomstform.","Kommunalskatten: skatt dras direkt från lönen på alla som arbetar och bor i kommunen.","O","Kommunalskatten, som dras från lönen på alla som bor i kommunen. Kommunen bestämmer själv procenten, som är lika för alla. Kommunerna får också en del av samfundsskatten som företagen betalar.","Andelen av samfundsskatten saknas. Frågan säger ”inkomster” i plural."],
+ ["Vilka problem finns det med en välfärdsstat?","Hög statsskuld, högt skattetryck.","O","Hög statsskuld (skatterna räcker inte och staten lånar varje år). Högt skattetryck som gör att företag och personer flyttar till länder med lägre skatt, så arbetsplatser och skattepengar försvinner. Folk lever längre och vården blir dyrare. Uppmuntrar inte till företagsamhet. Kritiseras för att göra oss till individualister och för att många äldre är ensamma.","Två rätta problem, men bara som stödord. Förklara varför de är problem och lägg till fler från s. 44–45 eller häftets lista."],
+ ["Vad menar man med individualism?","Någon som i första hand tänker på sig själv och inte tar ansvar för andra.","F","Individualism betyder att man betonar den enskilda personens rätt gentemot samhällets krav.","Det här är bokens kritik mot välfärdssamhället, inte definitionen av individualism. Definitionen finns i rutan på s. 45."],
+ ["Vad menar man med kollektivism?","Att gemensamma intressen sätts före individens.","R","Att gemensamma intressen sätts före individens.",""]
+];
+
+const TERMS = [
+ ["FN","Förenta nationerna, grundat 1945. 193 medlemsländer, högkvarter i New York. Finland med sedan 1955."],
+ ["Nationernas förbund","Fredsorganisation grundad 1920 efter första världskriget. Woodrow Wilson drivande, men USA gick aldrig med. Ersattes av FN."],
+ ["Generalförsamlingen","FN:s församling där alla medlemsländer har en röst var."],
+ ["Säkerhetsrådet","Där makten i FN finns. 15 medlemmar: 5 permanenta med vetorätt och 10 som byts vartannat år."],
+ ["Vetorätt","Rätten för USA, Ryssland, Storbritannien, Frankrike och Kina att ensam stoppa ett beslut i säkerhetsrådet."],
+ ["Europarådet","Grundat 1949 för demokrati och mänskliga rättigheter i Europa. Finland med sedan 1989. Inte samma sak som EU."],
+ ["Europakonventionen","Europarådets mer detaljerade version av FN:s förklaring om de mänskliga rättigheterna. Förbjuder dödsstraff."],
+ ["Europeiska domstolen för mänskliga rättigheter","Europarådets domstol i Strasbourg. Tar emot klagomål från privatpersoner och kan döma stater att betala böter och ersättning."],
+ ["Europeiska unionen","Bara demokratier som respekterar mänskliga rättigheter kan bli medlemmar. Fick Nobels fredspris 2012."],
+ ["Internationella domstolar","FN:s domstolar som kan straffa stater och personer, t.ex. ICTY som dömde Ratko Mladic. Personen måste utlämnas."],
+ ["Amnesty International","Världens största politiskt obundna människorättsorganisation, över tre miljoner medlemmar."],
+ ["Sanktion","Åtgärd mot ett land för att visa missnöje. Diplomatisk: kalla hem ambassadörer. Ekonomisk: import- eller exportförbud."],
+ ["Välfärdsstat","Stat där alla har ett socialt skyddsnät och tillgång till bostad, mat och sjukvård oberoende av inkomst."],
+ ["Socialt skyddsnät","Stöd och tjänster som fångar upp den som blir sjuk, arbetslös eller annars inte kan försörja sig."],
+ ["Folkpensionsanstalten (FPA)","Förmedlar finska statens bidrag, t.ex. barnbidrag, studiestöd och utkomststöd."],
+ ["Offentliga sektorn","Staten, välfärdsområdena och kommunerna."],
+ ["Privata sektorn","Företag, föreningar och intresseorganisationer."],
+ ["Inkomstöverföringar","Staten för över pengar från dem som arbetar och betalar skatt till dem som inte har tillräckliga inkomster."],
+ ["Subventionerade tjänster","Tjänster där man betalar en del själv och det offentliga betalar största delen, t.ex. dagvård, tandvård, simhall."],
+ ["Skattetryck","Hur stor del av inkomsterna som går till skatt. Över 40 procent i Norden."],
+ ["Moms","Mervärdesskatt, inbakad i alla varor och tjänster. En av statens viktigaste inkomster."],
+ ["Samfundsskatt","Skatt som företag betalar på sin vinst. Går till staten, och en del till kommunerna."],
+ ["Kommunalskatt","Kommunens viktigaste inkomst. Dras från lönen; kommunen bestämmer procenten själv."],
+ ["Statsskuld","Det staten har lånat. Växer eftersom skatterna inte räcker till välfärden."],
+ ["Pension","Pengar till den som slutat arbeta. Statens högsta enskilda utgift."],
+ ["Individualism","Man betonar den enskilda personens rätt gentemot samhällets krav."],
+ ["Kollektivism","Gemensamma intressen sätts före individens."]
+];
+
+// ---------- hjälpare ----------
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---------- flikar ----------
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x===b));
+  ["quiz","aq","terms"].forEach(t => $("#p-"+t).hidden = (t !== b.dataset.tab));
+}));
+
+// ---------- quiz-inställningar ----------
+let selTopics = new Set(Object.keys(TOPICS));
+let selCount = 15;
+let missed = new Set(store.get("missed", []));
+
+function renderSetup(){
+  const tc = $("#topicChips"); tc.innerHTML = "";
+  const all = document.createElement("button");
+  all.className = "chip"; all.textContent = "Allt";
+  all.setAttribute("aria-pressed", selTopics.size === Object.keys(TOPICS).length);
+  all.onclick = () => { selTopics = new Set(Object.keys(TOPICS)); renderSetup(); };
+  tc.appendChild(all);
+  for (const [k,v] of Object.entries(TOPICS)){
+    const n = Q.filter(q=>q[0]===k).length;
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = `${v} (${n})`;
+    b.setAttribute("aria-pressed", selTopics.size !== Object.keys(TOPICS).length && selTopics.has(k));
+    b.onclick = () => {
+      if (selTopics.size === Object.keys(TOPICS).length) selTopics = new Set([k]);
+      else if (selTopics.has(k)) { selTopics.delete(k); if(!selTopics.size) selTopics = new Set(Object.keys(TOPICS)); }
+      else selTopics.add(k);
+      renderSetup();
+    };
+    tc.appendChild(b);
+  }
+  const cc = $("#countChips"); cc.innerHTML = "";
+  for (const c of [10,15,25,"Alla"]){
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", selCount === c);
+    b.onclick = () => { selCount = c; renderSetup(); };
+    cc.appendChild(b);
+  }
+  const pool = Q.filter(q => selTopics.has(q[0])).length;
+  $("#poolInfo").textContent = `${pool} frågor finns i de valda områdena. Totalt ${Q.length} frågor i banken.`;
+  $("#missedN").textContent = missed.size;
+  $("#missedBtn").hidden = missed.size === 0;
 }
 
-// ---------- PROVLÄGE ----------
-function startExam(){
-  const mcs = shuffle(mcItems()).slice(0,15).map(x=>Object.assign({type:'mc', opts:shuffle([x.a,...x.w])},x));
-  const wrs = shuffle(wrItems()).slice(0,5).map(x=>Object.assign({type:'wr'},x));
-  const items = shuffle([...mcs, ...wrs]);
-  const ans = new Array(items.length).fill(null);
-  examQ(items, ans, 0);
+// ---------- spel ----------
+let run = null;
+function start(idxList){
+  run = { list: idxList, i: 0, right: 0, wrong: [] };
+  $("#setup").hidden = true; $("#result").hidden = true; $("#play").hidden = false;
+  show();
 }
-function examQ(items, ans, i){
-  const it=items[i];
-  const body = it.type==='mc'
-    ? `<div class="opts">${it.opts.map((o,j)=>`<button class="opt ${ans[i]===o?'sel':''}" data-o="${j}" style="${ans[i]===o?'border-color:var(--accent);background:var(--accent-soft)':''}"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>`
-    : `<input type="text" id="inp" placeholder="Skriv ditt svar …" value="${esc(ans[i]||'')}" autocomplete="off" spellcheck="false">`;
-  const answered = ans.filter(a=>a!==null && a!=='').length;
-  h(`<div class="top">${backBtn()}<span>Provläge · fråga ${i+1} av ${items.length} · besvarade ${answered}</span></div>
-  <div class="bar"><i style="width:${100*answered/items.length}%"></i></div>
-  <div class="card">${tag(it.k)}<div class="q">${esc(it.q)}</div>${body}
-  <div class="actions" style="justify-content:space-between"><button class="btn" id="prev" ${i===0?'disabled':''}>← Förra</button>
-  ${i+1<items.length?'<button class="btn primary" id="nx">Nästa →</button>':'<button class="btn primary" id="end">Lämna in provet</button>'}</div></div>
-  <div class="actions" style="justify-content:center">${i+1<items.length?'<button class="btn ghost" id="end2">Lämna in nu</button>':''}</div>`);
-  bindHome();
-  const store1=()=>{ if(it.type==='wr'){ ans[i]=document.getElementById('inp').value; } };
-  if(it.type==='mc'){ $app.querySelectorAll('.opt').forEach((b,j)=>b.onclick=()=>{ ans[i]=it.opts[j]; if(i+1<items.length) examQ(items,ans,i+1); else examQ(items,ans,i); }); }
-  else { const inp=document.getElementById('inp'); inp.focus(); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); store1(); if(i+1<items.length) examQ(items,ans,i+1); } }; }
-  document.getElementById('prev').onclick=()=>{ store1(); examQ(items,ans,i-1); };
-  const nx=document.getElementById('nx'); if(nx) nx.onclick=()=>{ store1(); examQ(items,ans,i+1); };
-  const end=()=>{ store1(); examDone(items,ans); };
-  const e1=document.getElementById('end'); if(e1) e1.onclick=end;
-  const e2=document.getElementById('end2'); if(e2) e2.onclick=end;
-  keyHandler = it.type==='mc' ? (e=>{ const j='ABCD'.indexOf(e.key.toUpperCase()); if(j>=0&&j<it.opts.length){ ans[i]=it.opts[j]; if(i+1<items.length) examQ(items,ans,i+1); else examQ(items,ans,i);} }) : null;
-}
-function examDone(items, ans){
-  const res = items.map((it,i)=>{
-    const ok = it.type==='mc' ? ans[i]===it.a : checkWrite(ans[i]||'', it.a).ok;
-    record(it.id, ok);
-    return {it, ok, given: ans[i]};
+function show(){
+  const qi = run.list[run.i], q = Q[qi];
+  $("#qTopic").textContent = TOPICS[q[0]];
+  $("#qCount").textContent = `Fråga ${run.i+1} av ${run.list.length} · ${run.right} rätt`;
+  $("#bar").style.width = (run.i / run.list.length * 100) + "%";
+  $("#qText").textContent = q[1];
+  const opts = shuffle([q[2], ...q[3]]);
+  const box = $("#opts"); box.innerHTML = "";
+  opts.forEach((o,k) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.id = "opt"+k;
+    b.innerHTML = `<span class="key">${k+1}</span><span>${esc(o)}</span>`;
+    b.onclick = () => answer(b, o === q[2]);
+    b.dataset.right = (o === q[2]) ? "1" : "";
+    box.appendChild(b);
   });
-  const r=res.filter(x=>x.ok).length, pct=Math.round(100*r/res.length);
-  const byCh={}; res.forEach(x=>{ const c=byCh[x.it.k]||(byCh[x.it.k]={r:0,n:0}); c.n++; if(x.ok) c.r++; });
-  h(`<div class="top">${backBtn()}<span>Provresultat</span></div>
-  <div class="card center"><div class="muted">Resultat</div><div class="big">${r} / ${res.length}</div><div class="muted">${pct} % rätt</div>
-  <div class="stats" style="justify-content:center">${Object.keys(byCh).sort().map(k=>`<span>${CHS[k]}: <b>${byCh[k].r}/${byCh[k].n}</b></span>`).join('')}</div>
-  <div class="actions" style="justify-content:center"><button class="btn primary" id="new">Nytt prov</button></div></div>
-  ${reviewList(res)}`);
-  bindHome(); document.getElementById('new').onclick=startExam;
+  $("#explain").hidden = true;
+  $("#nextBtn").disabled = true;
+  $("#nextBtn").textContent = run.i === run.list.length-1 ? "Se resultat" : "Nästa fråga";
 }
-
-// ---------- REPETERA ----------
-function summary(){
-  const ks = ['k1','k2','k6'].filter(inCh);
-  h(`<div class="top">${backBtn()}<span>Repetera</span></div>
-  ${ks.map(k=>`<div class="card sum">${tag(k)}<h2 style="margin-top:6px">${SUMMARY[k].title}</h2><div class="src">${SUMMARY[k].src}</div><ul class="list">${SUMMARY[k].pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')}`);
-  bindHome();
+function answer(btn, ok){
+  if (!$("#nextBtn").disabled) return;
+  const qi = run.list[run.i], q = Q[qi];
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (b.dataset.right) b.classList.add("right"); });
+  if (ok){ run.right++; missed.delete(qi); }
+  else { btn.classList.add("wrong"); run.wrong.push(qi); missed.add(qi); }
+  store.set("missed", [...missed]);
+  const ex = $("#explain");
+  ex.innerHTML = `<b>${ok ? "Rätt!" : "Fel."}</b> ${ok ? "" : "Rätt svar: " + esc(q[2]) + ". "}${esc(q[4]||"")}<span class="src">Källa: ${esc(q[5])}</span>`;
+  ex.hidden = false;
+  $("#qCount").textContent = `Fråga ${run.i+1} av ${run.list.length} · ${run.right} rätt`;
+  $("#nextBtn").disabled = false; $("#nextBtn").focus();
 }
+function next(){
+  run.i++;
+  if (run.i >= run.list.length) return finish();
+  show();
+}
+function finish(){
+  $("#play").hidden = true; $("#result").hidden = false;
+  const n = run.list.length, p = Math.round(run.right / n * 100);
+  $("#scoreTxt").textContent = `${run.right}/${n}`;
+  $("#pctTxt").textContent = `${p} % rätt`;
+  $("#gradeTxt").textContent = p>=90 ? "Utmärkt, du är redo för provet." : p>=75 ? "Bra jobbat. Repetera de felaktiga en gång till." : p>=50 ? "Godkänt, men läs igenom de frågor du missade." : "Läs boken s. 31–46 och arbetsfrågorna igen och försök på nytt.";
+  const ul = $("#missedList"); ul.innerHTML = "";
+  $("#missedWrap").hidden = run.wrong.length === 0;
+  $("#retryMissedBtn").hidden = run.wrong.length === 0;
+  run.wrong.forEach(qi => {
+    const q = Q[qi], li = document.createElement("li");
+    li.innerHTML = `<b>${esc(q[1])}</b>${esc(q[2])}<div class="small">${esc(q[5])}</div>`;
+    ul.appendChild(li);
+  });
+  renderSetup();
+}
+$("#startBtn").onclick = () => {
+  let pool = Q.map((q,i)=>i).filter(i => selTopics.has(Q[i][0]));
+  pool = shuffle(pool);
+  if (selCount !== "Alla") pool = pool.slice(0, selCount);
+  start(pool);
+};
+$("#missedBtn").onclick = () => start(shuffle([...missed]));
+$("#nextBtn").onclick = next;
+$("#quitBtn").onclick = () => { $("#play").hidden = true; $("#setup").hidden = false; renderSetup(); };
+$("#againBtn").onclick = () => { $("#result").hidden = true; $("#setup").hidden = false; };
+$("#retryMissedBtn").onclick = () => start(shuffle(run.wrong));
+document.addEventListener("keydown", e => {
+  if ($("#play").hidden) return;
+  if (/^[1-4]$/.test(e.key)){ const b = $("#opt"+(+e.key-1)); if (b && !b.disabled) b.click(); }
+  if (e.key === "Enter" && !$("#nextBtn").disabled && document.activeElement !== $("#nextBtn")){ e.preventDefault(); next(); }
+});
 
-// ---------- tangentbord ----------
-let keyHandler=null;
-document.addEventListener('keydown', e=>{ if(e.target.tagName==='INPUT') return; if(keyHandler) keyHandler(e); });
+// ---------- arbetsfrågor ----------
+const LBL = {R:"Rätt", O:"Ofullständigt", F:"Fel"};
+function renderAQ(){
+  const box = $("#aqList"); box.innerHTML = "";
+  const cnt = {R:0,O:0,F:0};
+  AQ.forEach((a,i) => {
+    cnt[a[2]]++;
+    const d = document.createElement("details");
+    d.className = "st-"+a[2]; d.dataset.st = a[2];
+    d.innerHTML = `<summary><span class="n">${i+1}.</span><span class="t">${esc(a[0])}</span><span class="pill ${a[2]}">${LBL[a[2]]}</span></summary>
+      <div class="body">
+        <div><b>Svar:</b> ${esc(a[3])}</div>
+        <div class="elev">I häftet: <i>${esc(a[1])}</i></div>
+        ${a[4] ? `<div class="note">${esc(a[4])}</div>` : ""}
+      </div>`;
+    box.appendChild(d);
+  });
+  $("#cR").textContent = cnt.R; $("#cO").textContent = cnt.O; $("#cF").textContent = cnt.F;
+}
+renderAQ();
+let allOpen = false;
+$("#openAll").onclick = () => {
+  allOpen = !allOpen;
+  document.querySelectorAll("#aqList details").forEach(d => d.open = allOpen);
+  $("#openAll").textContent = allOpen ? "Dölj alla svar" : "Visa alla svar";
+};
+$("#toggleReview").onclick = e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") === "true";
+  e.currentTarget.setAttribute("aria-pressed", !on);
+  e.currentTarget.textContent = on ? "Visa granskningen" : "Dölj granskningen";
+  $("#aqList").classList.toggle("hidden-review", on);
+};
+$("#onlyBad").onclick = e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", on);
+  e.currentTarget.textContent = on ? "Visa alla frågor" : "Visa bara de som ska rättas";
+  document.querySelectorAll("#aqList details").forEach(d => d.hidden = on && d.dataset.st === "R");
+};
 
-home();
-})();
+// ---------- begrepp ----------
+const tl = $("#termList");
+shuffle(TERMS).forEach(([t,def]) => {
+  const b = document.createElement("button");
+  b.className = "term";
+  b.innerHTML = `<div class="in"><div class="f">${esc(t)}<small>Klicka för att vända</small></div><div class="b">${esc(def)}</div></div>`;
+  b.onclick = () => b.classList.toggle("flip");
+  tl.appendChild(b);
+});
 
+renderSetup();
 </script>
-</body>
-</html>
+
+</body></html>
